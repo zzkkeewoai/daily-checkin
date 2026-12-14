@@ -15,9 +15,9 @@
       --muted: #64748b;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.10);
+      --primary-soft: rgba(37, 99, 235, 0.11);
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.13);
+      --success-soft: rgba(16, 185, 129, 0.14);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
@@ -40,9 +40,9 @@
       --muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-soft: rgba(59, 130, 246, 0.17);
       --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.15);
+      --success-soft: rgba(52, 211, 153, 0.16);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.16);
       --danger: #f87171;
@@ -85,66 +85,35 @@
       justify-content: center;
       padding: 20px;
     }
-    .auth-card {
-      width: 100%;
-      max-width: 420px;
-      padding: 28px 24px;
-    }
+    .auth-card { width: 100%; max-width: 420px; padding: 28px 24px; }
     .auth-title { font-size: 22px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
     .auth-sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
 
     .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-soft);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--surface-soft); padding: 5px;
+      border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px;
     }
     .role-tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 8px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all .15s;
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 600; padding: 10px 8px;
+      border-radius: 10px; cursor: pointer; transition: all .15s;
     }
     .role-tab.active-uploader { background: var(--primary); color: #fff; }
     .role-tab.active-reviewer { background: var(--success); color: #fff; }
 
     .input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color .15s;
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); font-size: 14px; outline: none; transition: border-color .15s;
     }
     .input:focus { border-color: var(--primary); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all .15s;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 12px;
+      cursor: pointer; transition: all .15s; white-space: nowrap;
     }
     .btn:hover:not(:disabled) { background: var(--surface-soft); }
     .btn:active:not(:disabled) { transform: scale(0.98); }
@@ -160,58 +129,31 @@
 
     /* Header */
     .header-card { padding: 20px; margin-bottom: 16px; }
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-    }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
     .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .page-title { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
     .role-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
     .role-pill.uploader { background: var(--primary-soft); color: var(--primary); }
     .role-pill.reviewer { background: var(--success-soft); color: var(--success); }
 
-    .live-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .live-dot { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
     .live-dot i {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--success);
-      display: inline-block;
+      background: var(--success); display: inline-block;
       box-shadow: 0 0 0 3px var(--success-soft);
     }
 
     .toolbar-row {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .date-nav {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      display: inline-flex; align-items: center;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
     }
     .date-nav button {
       border: 0; background: transparent; color: var(--muted);
@@ -225,44 +167,122 @@
     }
 
     .progress-wrap {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-soft);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     }
     .progress-track {
-      flex: 1;
-      min-width: 160px;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border-soft);
-      overflow: hidden;
-      display: flex;
+      flex: 1; min-width: 160px; height: 10px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border-soft);
+      overflow: hidden; display: flex;
     }
     .progress-fill-ok { background: var(--success); height: 100%; transition: width .3s ease; }
     .progress-fill-rev { background: var(--warning); opacity: 0.78; height: 100%; transition: width .3s ease; }
 
+    /* Monthly Check-in Calendar */
+    .cal-card { padding: 16px 18px; margin-bottom: 16px; }
+    .cal-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .cal-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .cal-month-title { font-size: 15px; font-weight: 800; }
+    .cal-streak-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--success-soft); color: var(--success);
+    }
+    .cal-streak-pill.uploader-mode { background: var(--primary-soft); color: var(--primary); }
+
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px; margin-bottom: 6px; text-align: center;
+      font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-cell {
+      position: relative;
+      min-height: 54px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all .15s ease;
+      user-select: none;
+    }
+    .cal-cell:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .cal-cell.empty {
+      background: transparent; border-color: transparent;
+      cursor: default; pointer-events: none;
+    }
+    .cal-cell.is-selected {
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .cal-cell.is-done-uploader {
+      background: var(--primary-soft);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    .cal-cell.is-done-reviewer {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.40);
+    }
+    .cal-cell.is-selected.is-done-reviewer {
+      border: 2px solid var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+    .cal-day-num {
+      font-size: 13px; font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .cal-today-tag {
+      font-size: 10px; font-weight: 700; color: var(--primary);
+      position: absolute; top: 3px; right: 5px;
+    }
+    .cal-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; line-height: 1;
+      min-height: 20px;
+    }
+    .cal-check-badge {
+      width: 20px; height: 20px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 12px; font-weight: 900;
+    }
+    .cal-check-badge.uploader { background: var(--primary); }
+    .cal-check-badge.reviewer { background: var(--success); }
+    .cal-partial {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .cal-partial.has-review { color: var(--warning); }
+    .cal-legend {
+      margin-top: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 12px; color: var(--muted);
+    }
+
     /* KPI Strip */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 16px;
     }
     .kpi-card { padding: 14px 16px; }
     .kpi-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
     .kpi-val {
-      margin-top: 6px;
-      font-size: 22px;
-      font-weight: 800;
+      margin-top: 6px; font-size: 22px; font-weight: 800;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
+      display: flex; align-items: baseline; gap: 5px;
     }
     .kpi-unit { font-size: 12px; font-weight: 500; color: var(--muted); font-family: inherit; }
     .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -270,78 +290,47 @@
 
     /* Filter Bar */
     .filter-bar {
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .filter-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 2px;
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; max-width: 100%; padding-bottom: 2px;
     }
     .pill-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all .15s;
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 6px 11px;
+      border-radius: 9px; cursor: pointer; white-space: nowrap; transition: all .15s;
     }
     .pill-btn:hover { background: var(--surface-soft); color: var(--text); }
     .pill-btn.active { background: var(--primary); color: #fff; }
 
-    /* Schedule Table (Desktop) & Card List (Mobile) */
+    /* Schedule Table */
     .table-wrap { width: 100%; overflow-x: auto; }
     table.schedule { width: 100%; border-collapse: collapse; text-align: left; }
     table.schedule thead th {
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      background: var(--surface-soft); color: var(--muted);
+      font-size: 12px; font-weight: 700; padding: 12px 14px;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    table.schedule tbody tr {
-      border-bottom: 1px solid var(--border-soft);
-      transition: background .15s;
-    }
+    table.schedule tbody tr { border-bottom: 1px solid var(--border-soft); transition: background .15s; }
     table.schedule tbody tr:last-child { border-bottom: 0; }
     table.schedule tbody tr:hover { background: rgba(148, 163, 184, 0.05); }
     table.schedule tbody tr.row-approved { background: rgba(16, 185, 129, 0.045); }
     table.schedule tbody tr.row-review { background: rgba(245, 158, 11, 0.045); }
-    table.schedule tbody tr.row-buffer { opacity: 0.7; }
+    table.schedule tbody tr.row-routine { opacity: 0.78; }
+    table.schedule tbody tr.row-buffer { opacity: 0.62; }
     table.schedule td { padding: 14px; vertical-align: top; }
 
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .dur-tag {
-      display: inline-block;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-size: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
     }
 
     .cat-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      display: inline-flex; align-items: center;
+      padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
     }
     .cat-求职 { background: var(--warning-soft); color: var(--warning); }
     .cat-学习 { background: var(--primary-soft); color: var(--primary); }
@@ -351,13 +340,8 @@
     .cat-缓冲 { background: var(--surface-soft); color: var(--muted); }
 
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
     .st-pending { background: var(--surface-soft); color: var(--muted); }
     .st-review { background: var(--warning-soft); color: var(--warning); }
@@ -367,20 +351,13 @@
     /* Media Thumbnails */
     .media-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .thumb {
-      position: relative;
-      width: 62px;
-      height: 62px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      cursor: pointer;
-      flex-shrink: 0;
+      position: relative; width: 62px; height: 62px; border-radius: 12px;
+      overflow: hidden; border: 1px solid var(--border); background: var(--surface-soft);
+      cursor: pointer; flex-shrink: 0;
     }
     .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb .play-overlay {
-      position: absolute; inset: 0;
-      background: rgba(0,0,0,0.32);
+      position: absolute; inset: 0; background: rgba(0,0,0,0.32);
       display: flex; align-items: center; justify-content: center;
     }
     .thumb .play-icon {
@@ -398,151 +375,102 @@
     }
 
     .upload-tile {
-      height: 62px;
-      padding: 0 13px;
-      border-radius: 12px;
-      border: 1.5px dashed var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: border-color .15s, background .15s;
+      height: 62px; padding: 0 13px; border-radius: 12px;
+      border: 1.5px dashed var(--border); background: var(--surface-soft);
+      color: var(--text); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: border-color .15s, background .15s;
     }
     .upload-tile:hover { border-color: var(--primary); }
 
     .note-chip {
-      display: inline-block;
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      color: var(--text);
-      margin-top: 6px;
-      margin-right: 6px;
-      word-break: break-word;
+      display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 8px;
+      background: var(--surface-soft); color: var(--text);
+      margin-top: 6px; margin-right: 6px; word-break: break-word;
     }
     .note-chip.rev-ok { background: var(--success-soft); color: var(--success); }
     .note-chip.rev-rej { background: var(--danger-soft); color: var(--danger); }
 
-    /* Reviewer Big Check Button */
+    /* Reviewer Check Button */
     .tick-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      cursor: pointer;
-      user-select: none;
-      transition: all .15s;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-soft);
+      cursor: pointer; user-select: none; transition: all .15s;
     }
     .tick-box:hover { border-color: var(--success); }
-    .tick-box.checked {
-      background: var(--success-soft);
-      border-color: var(--success);
-    }
+    .tick-box.checked { background: var(--success-soft); border-color: var(--success); }
     .tick-input {
       appearance: none; -webkit-appearance: none;
       width: 22px; height: 22px; border-radius: 7px;
-      border: 2px solid var(--muted);
-      background: var(--surface);
-      display: inline-grid; place-content: center;
-      cursor: pointer; margin: 0; flex-shrink: 0;
-      transition: all .15s;
+      border: 2px solid var(--muted); background: var(--surface);
+      display: inline-grid; place-content: center; cursor: pointer;
+      margin: 0; flex-shrink: 0; transition: all .15s;
     }
     .tick-input:checked { background: var(--success); border-color: var(--success); }
     .tick-input:checked::after {
-      content: "";
-      width: 10px; height: 5px;
-      border-left: 2.5px solid #fff;
-      border-bottom: 2.5px solid #fff;
+      content: ""; width: 10px; height: 5px;
+      border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff;
       transform: rotate(-45deg) translate(1px, -1px);
     }
 
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-panel {
-      width: 100%;
-      max-width: 760px;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      width: 100%; max-width: 760px; max-height: 92vh;
+      display: flex; flex-direction: column; overflow: hidden;
     }
     .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 18px; border-bottom: 1px solid var(--border-soft);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .modal-stage {
-      background: #090d16;
-      display: flex; align-items: center; justify-content: center;
+      background: #090d16; display: flex; align-items: center; justify-content: center;
       min-height: 240px; max-height: 62vh; padding: 12px; overflow: hidden;
     }
     .modal-stage img, .modal-stage video {
       max-width: 100%; max-height: 58vh; border-radius: 10px; object-fit: contain;
     }
     .modal-foot {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border-soft);
+      padding: 12px 18px; border-top: 1px solid var(--border-soft);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
 
     /* Toast */
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 80;
-      background: var(--text);
-      color: var(--surface);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(16px); z-index: 80;
+      background: var(--text); color: var(--surface);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 28px rgba(0,0,0,0.22);
-      opacity: 0;
-      pointer-events: none;
-      transition: all .22s ease;
-      max-width: 90vw;
-      text-align: center;
+      opacity: 0; pointer-events: none; transition: all .22s ease;
+      max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .hidden { display: none !important; }
 
-    /* Responsive Mobile Card Layout (< 820px) */
+    /* Responsive Mobile Layout */
     @media (max-width: 820px) {
       .container { padding: 12px 12px 44px; }
-      .header-card { padding: 16px; }
+      .header-card, .cal-card { padding: 15px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cal-cell { min-height: 48px; padding: 4px 2px; border-radius: 10px; }
+      .cal-day-num { font-size: 12px; }
       table.schedule, table.schedule thead, table.schedule tbody, table.schedule tr, table.schedule td {
         display: block; width: 100%;
       }
       table.schedule thead { display: none; }
-      table.schedule tbody tr {
-        padding: 14px;
-        border-bottom: 1px solid var(--border);
-      }
+      table.schedule tbody tr { padding: 14px; border-bottom: 1px solid var(--border); }
       table.schedule td { padding: 5px 0; }
       .td-review-cell {
-        text-align: left !important;
-        margin-top: 8px;
-        padding-top: 10px !important;
-        border-top: 1px dashed var(--border-soft);
+        text-align: left !important; margin-top: 8px;
+        padding-top: 10px !important; border-top: 1px dashed var(--border-soft);
       }
       .review-align { align-items: flex-start !important; }
     }
@@ -559,7 +487,7 @@
     </div>
   </div>
 
-  <!-- Manual Passcode Login Gate (only shown if no hash link & no saved session) -->
+  <!-- Manual Passcode Login Gate -->
   <div id="auth-view" class="auth-gate hidden">
     <div class="card auth-card">
       <h1 class="auth-title">每日打卡审核空间</h1>
@@ -595,6 +523,7 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button id="btn-approve-all" type="button" class="btn btn-success hidden">✓ 一键全部打勾</button>
           <button id="btn-refresh" type="button" class="btn">刷新</button>
           <button id="btn-theme" type="button" class="btn" title="切换浅色/深色主题">🌙</button>
           <button id="btn-logout" type="button" class="btn btn-ghost">切换身份</button>
@@ -618,14 +547,41 @@
 
       <!-- Progress Bar -->
       <div class="progress-wrap">
-        <span style="font-size:12px;font-weight:700;color:var(--muted);">当日验收进度</span>
+        <span id="progress-label" style="font-size:12px;font-weight:700;color:var(--muted);">当日打卡进度</span>
         <div class="progress-track">
           <div id="bar-approved" class="progress-fill-ok" style="width:0%"></div>
           <div id="bar-review" class="progress-fill-rev" style="width:0%"></div>
         </div>
-        <div class="mono" style="font-size:12px;display:flex;gap:12px;">
-          <span style="color:var(--success);font-weight:700;">已打勾 <span id="inline-approved">0</span>/11</span>
-          <span style="color:var(--warning);font-weight:700;">待审核 <span id="inline-review">0</span></span>
+        <div class="mono" style="font-size:12px;display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="color:var(--primary);font-weight:700;">已上传 <span id="inline-uploaded">0</span>/6</span>
+          <span style="color:var(--success);font-weight:700;">已打勾 <span id="inline-approved">0</span>/6</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Check-in Calendar Card -->
+    <div class="card cal-card">
+      <div class="cal-header">
+        <div class="cal-title-group">
+          <span id="cal-month-title" class="cal-month-title">2026年12月</span>
+          <span id="cal-streak-pill" class="cal-streak-pill">本月已打勾 0 天</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-cal-prev" type="button" class="btn" style="padding:5px 10px;font-size:12px;">◀ 上月</button>
+          <button id="btn-cal-today" type="button" class="btn" style="padding:5px 10px;font-size:12px;">今天</button>
+          <button id="btn-cal-next" type="button" class="btn" style="padding:5px 10px;font-size:12px;">下月 ▶</button>
+          <button id="btn-cal-toggle" type="button" class="btn btn-ghost" style="padding:5px 8px;">收起</button>
+        </div>
+      </div>
+
+      <div id="cal-body">
+        <div class="cal-weekdays">
+          <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+        </div>
+        <div id="cal-grid" class="cal-grid"></div>
+        <div class="cal-legend">
+          <span id="cal-legend-text"></span>
+          <span style="font-size:12px;">点击任意日期可切换查看当天计划</span>
         </div>
       </div>
     </div>
@@ -634,13 +590,13 @@
     <div class="kpi-grid">
       <div class="card kpi-card">
         <div class="kpi-label"><span>女朋友已打勾</span><span class="dot" style="background:var(--success);"></span></div>
-        <div class="kpi-val"><span id="kpi-approved">0</span><span class="kpi-unit">/ 11 项</span></div>
+        <div class="kpi-val"><span id="kpi-approved">0</span><span class="kpi-unit">/ 6 项打卡</span></div>
         <div id="kpi-pct" class="kpi-sub">验收完成率 0%</div>
       </div>
       <div class="card kpi-card">
-        <div class="kpi-label"><span>待审核凭证</span><span class="dot" style="background:var(--warning);"></span></div>
+        <div class="kpi-label"><span>已上传待审核</span><span class="dot" style="background:var(--warning);"></span></div>
         <div class="kpi-val"><span id="kpi-review">0</span><span class="kpi-unit">项（<span id="kpi-media">0</span> 份）</span></div>
-        <div class="kpi-sub">照片/视频云端实时同步</div>
+        <div class="kpi-sub">吃饭/午觉/洗澡/睡觉已免上传</div>
       </div>
       <div class="card kpi-card">
         <div class="kpi-label"><span>核心学习 + 锻炼</span><span class="dot" style="background:var(--primary);"></span></div>
@@ -659,12 +615,10 @@
       <div class="filter-bar">
         <div class="filter-pills">
           <button data-filter="all" class="pill-btn active">全部</button>
+          <button data-filter="proof" class="pill-btn">仅看必打卡 (6)</button>
           <button data-filter="review" class="pill-btn">待审核 <span id="filter-review-cnt"></span></button>
           <button data-filter="approved" class="pill-btn">已打勾</button>
-          <button data-filter="pending" class="pill-btn">未提交</button>
-          <button data-filter="求职" class="pill-btn">求职</button>
-          <button data-filter="学习" class="pill-btn">学习</button>
-          <button data-filter="锻炼" class="pill-btn">锻炼</button>
+          <button data-filter="pending" class="pill-btn">未上传</button>
         </div>
 
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;">
@@ -735,23 +689,29 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g_bcRAeOPP3BQUoQ3dGcOw_QuBawasD';
     const BUCKET = 'checkin-media';
 
+    // 6 项必打卡上传任务（投简历、学习大模型、锻炼、下午学习、煮饭、晚上学习）
+    // 吃午饭、午觉、吃晚饭、洗澡、睡觉：取消上传，仅作日程提醒
     const SCHEDULE = [
-      { id: 't1',  period: '上午', time: '09:30 - 10:30', duration: '1.0h', task: '投简历（150 份）', category: '求职', isBuffer: false, tip: '集中高频投递，可截图投递统计页上传' },
-      { id: 't2',  period: '上午', time: '10:30 - 12:00', duration: '1.5h', task: '学习大模型知识',   category: '学习', isBuffer: false, tip: '专注原理、架构、论文，可拍笔记或学习截图' },
-      { id: 't3',  period: '上午', time: '12:00 - 13:00', duration: '1.0h', task: '吃午饭',           category: '生活', isBuffer: false, tip: '拍一张午饭照打卡，按时好好吃饭' },
-      { id: 't4',  period: '下午', time: '13:00 - 13:30', duration: '0.5h', task: '午觉',             category: '休息', isBuffer: false, tip: '浅睡 20–30 分钟，恢复下午精力' },
-      { id: 'b1',  period: '下午', time: '13:30 - 14:00', duration: '0.5h', task: '醒神缓冲',         category: '缓冲', isBuffer: true,  tip: '喝水醒神、换运动装备、热身准备' },
-      { id: 't5',  period: '下午', time: '14:00 - 16:00', duration: '2.0h', task: '锻炼',             category: '锻炼', isBuffer: false, tip: '可上传运动记录截图、自拍或锻炼小视频' },
-      { id: 't6',  period: '下午', time: '16:00 - 17:00', duration: '1.0h', task: '学习',             category: '学习', isBuffer: false, tip: '复习上午知识点、刷面试题或代码实操' },
-      { id: 't7',  period: '下午', time: '17:00 - 18:00', duration: '1.0h', task: '煮饭',             category: '生活', isBuffer: false, tip: '拍做饭过程或成品菜品照片/视频' },
-      { id: 'b2',  period: '下午', time: '18:00 - 19:00', duration: '1.0h', task: '自由缓冲',         category: '缓冲', isBuffer: true,  tip: '统一回复 HR 消息、筛选面试邀约或短暂休息' },
-      { id: 't8',  period: '晚上', time: '19:00 - 20:00', duration: '1.0h', task: '吃晚饭',           category: '生活', isBuffer: false, tip: '安心享用晚餐，拍照打卡' },
-      { id: 'b3',  period: '晚上', time: '20:00 - 20:30', duration: '0.5h', task: '饭后消食',         category: '缓冲', isBuffer: true,  tip: '稍微走动、整理桌面，过渡到晚间学习' },
-      { id: 't9',  period: '晚上', time: '20:30 - 22:00', duration: '1.5h', task: '学习',             category: '学习', isBuffer: false, tip: '梳理当日笔记、复盘薄弱点或推进实战项目' },
-      { id: 't10', period: '晚上', time: '22:00 - 23:00', duration: '1.0h', task: '洗澡',             category: '生活', isBuffer: false, tip: '洗漱放松，缓解一天疲劳' },
-      { id: 'b4',  period: '晚上', time: '23:00 - 23:30', duration: '0.5h', task: '睡前准备',         category: '缓冲', isBuffer: true,  tip: '远离强蓝光，静心放空酝酿睡意' },
-      { id: 't11', period: '晚上', time: '23:30',         duration: '—',    task: '睡觉',             category: '休息', isBuffer: false, tip: '准时上床打卡，保证高质量睡眠' }
+      { id: 't1',  period: '上午', time: '09:30 - 10:30', duration: '1.0h', task: '投简历（150 份）', category: '求职', isBuffer: false, requiresProof: true,  tip: '集中高频投递，可截图投递统计页上传' },
+      { id: 't2',  period: '上午', time: '10:30 - 12:00', duration: '1.5h', task: '学习大模型知识',   category: '学习', isBuffer: false, requiresProof: true,  tip: '专注原理、架构、论文，可拍笔记或学习截图' },
+      { id: 't3',  period: '上午', time: '12:00 - 13:00', duration: '1.0h', task: '吃午饭',           category: '生活', isBuffer: false, requiresProof: false, tip: '按时好好吃饭，适当离屏休息眼睛' },
+      { id: 't4',  period: '下午', time: '13:00 - 13:30', duration: '0.5h', task: '午觉',             category: '休息', isBuffer: false, requiresProof: false, tip: '浅睡 20–30 分钟，恢复下午精力' },
+      { id: 'b1',  period: '下午', time: '13:30 - 14:00', duration: '0.5h', task: '醒神缓冲',         category: '缓冲', isBuffer: true,  requiresProof: false, tip: '喝水醒神、换运动装备、热身准备' },
+      { id: 't5',  period: '下午', time: '14:00 - 16:00', duration: '2.0h', task: '锻炼',             category: '锻炼', isBuffer: false, requiresProof: true,  tip: '可上传运动记录截图、自拍或锻炼小视频' },
+      { id: 't6',  period: '下午', time: '16:00 - 17:00', duration: '1.0h', task: '学习',             category: '学习', isBuffer: false, requiresProof: true,  tip: '复习上午知识点、刷面试题或代码实操' },
+      { id: 't7',  period: '下午', time: '17:00 - 18:00', duration: '1.0h', task: '煮饭',             category: '生活', isBuffer: false, requiresProof: true,  tip: '拍做饭过程或成品菜品照片/视频' },
+      { id: 'b2',  period: '下午', time: '18:00 - 19:00', duration: '1.0h', task: '自由缓冲',         category: '缓冲', isBuffer: true,  requiresProof: false, tip: '统一回复 HR 消息、筛选面试邀约或短暂休息' },
+      { id: 't8',  period: '晚上', time: '19:00 - 20:00', duration: '1.0h', task: '吃晚饭',           category: '生活', isBuffer: false, requiresProof: false, tip: '放松心情，安心享用晚餐' },
+      { id: 'b3',  period: '晚上', time: '20:00 - 20:30', duration: '0.5h', task: '饭后消食',         category: '缓冲', isBuffer: true,  requiresProof: false, tip: '稍微走动、整理桌面，过渡到晚间学习' },
+      { id: 't9',  period: '晚上', time: '20:30 - 22:00', duration: '1.5h', task: '学习',             category: '学习', isBuffer: false, requiresProof: true,  tip: '梳理当日笔记、复盘薄弱点或推进实战项目' },
+      { id: 't10', period: '晚上', time: '22:00 - 23:00', duration: '1.0h', task: '洗澡',             category: '生活', isBuffer: false, requiresProof: false, tip: '洗漱放松，缓解一天疲劳' },
+      { id: 'b4',  period: '晚上', time: '23:00 - 23:30', duration: '0.5h', task: '睡前准备',         category: '缓冲', isBuffer: true,  requiresProof: false, tip: '远离强蓝光，静心放空酝酿睡意' },
+      { id: 't11', period: '晚上', time: '23:30',         duration: '—',    task: '睡觉',             category: '休息', isBuffer: false, requiresProof: false, tip: '准时休息，保证高质量睡眠' }
     ];
+
+    const PROOF_TASKS = SCHEDULE.filter(t => t.requiresProof);
+    const PROOF_TASK_IDS = new Set(PROOF_TASKS.map(t => t.id));
+    const PROOF_TOTAL = PROOF_TASKS.length; // 6
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { persistSession: true, autoRefreshToken: true }
@@ -760,11 +720,17 @@
     // State
     let currentRole = null; // 'uploader' | 'reviewer'
     let currentDate = todayStr();
+    let calYear = Number(currentDate.slice(0, 4));
+    let calMonth = Number(currentDate.slice(5, 7)); // 1..12
+    let calCollapsed = false;
     let currentFilter = 'all';
     let showBuffer = true;
-    let checkinsByTask = {};   // taskId -> row
-    let mediaByTask = {};      // taskId -> [{...row, signedUrl}]
+
+    let checkinsByTask = {};   // currentDate: taskId -> row
+    let mediaByTask = {};      // currentDate: taskId -> [{...row, signedUrl}]
     let signedUrlMap = {};     // storage_path -> signedUrl
+    let monthSummary = {};     // 'YYYY-MM-DD' -> { uploadedCount, approvedCount, reviewCount }
+
     let uploadingTasks = new Set();
     let activeUploadTaskId = null;
     let realtimeChannel = null;
@@ -790,7 +756,6 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    // Theme persistence
     function initTheme() {
       const saved = localStorage.getItem('couple_theme');
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -812,9 +777,7 @@
       const params = new URLSearchParams(raw);
       const role = params.get('role');
       const key = params.get('k');
-      if ((role === 'uploader' || role === 'reviewer') && key) {
-        return { role, key };
-      }
+      if ((role === 'uploader' || role === 'reviewer') && key) return { role, key };
       return null;
     }
 
@@ -835,23 +798,79 @@
       currentRole = user?.app_metadata?.role || (user?.email?.startsWith('reviewer') ? 'reviewer' : 'uploader');
       const badge = document.getElementById('role-badge');
       badge.className = `role-pill ${currentRole}`;
+      const approveAllBtn = document.getElementById('btn-approve-all');
+
       if (currentRole === 'reviewer') {
         badge.textContent = '✅ 审核员（女朋友）';
-        document.getElementById('role-subtitle').textContent = '查看男友上传的照片/视频凭证，满意直接打勾验收 ✓';
+        document.getElementById('role-subtitle').textContent = '查看照片/视频凭证，支持单条打勾或右上角一键全部打勾 ✓（全部打勾后日历自动打勾）';
         document.getElementById('th-review').textContent = '审核验收 · 打勾';
+        approveAllBtn.classList.remove('hidden');
       } else {
         badge.textContent = '📤 上传者（我）';
-        document.getElementById('role-subtitle').textContent = '每完成一项即可拍照或录视频上传，女朋友手机将实时收到并打勾';
+        document.getElementById('role-subtitle').textContent = '完成 6 项必打卡任务并上传照片/视频（吃饭/午觉/洗澡/睡觉免上传），全传完日历自动打勾 ✓';
         document.getElementById('th-review').textContent = '审核状态（女朋友打勾）';
+        approveAllBtn.classList.add('hidden');
       }
 
       document.getElementById('date-picker').value = currentDate;
+      calYear = Number(currentDate.slice(0, 4));
+      calMonth = Number(currentDate.slice(5, 7));
       showView('app');
-      await loadDayData();
+      await Promise.all([loadDayData(), loadMonthSummary()]);
       setupRealtime();
     }
 
-    // ========= Data Loading & Realtime =========
+    // ========= Data Loading (Day + Month Calendar) =========
+    async function loadMonthSummary() {
+      const ym = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+      const lastDay = new Date(calYear, calMonth, 0).getDate();
+      const startDate = `${ym}-01`;
+      const endDate = `${ym}-${String(lastDay).padStart(2, '0')}`;
+
+      const [cRes, mRes] = await Promise.all([
+        sb.from('task_checkins').select('plan_date, task_id, status').gte('plan_date', startDate).lte('plan_date', endDate),
+        sb.from('task_media').select('plan_date, task_id').gte('plan_date', startDate).lte('plan_date', endDate)
+      ]);
+      if (cRes.error || mRes.error) return;
+
+      const byDateCheckin = {};
+      (cRes.data || []).forEach(r => {
+        if (!PROOF_TASK_IDS.has(r.task_id)) return;
+        if (!byDateCheckin[r.plan_date]) byDateCheckin[r.plan_date] = {};
+        byDateCheckin[r.plan_date][r.task_id] = r.status;
+      });
+
+      const byDateMedia = {};
+      (mRes.data || []).forEach(r => {
+        if (!PROOF_TASK_IDS.has(r.task_id)) return;
+        if (!byDateMedia[r.plan_date]) byDateMedia[r.plan_date] = new Set();
+        byDateMedia[r.plan_date].add(r.task_id);
+      });
+
+      const summary = {};
+      const allDates = new Set([...Object.keys(byDateCheckin), ...Object.keys(byDateMedia)]);
+      allDates.forEach(d => {
+        const stMap = byDateCheckin[d] || {};
+        const medSet = byDateMedia[d] || new Set();
+        let uploadedCount = 0;
+        let approvedCount = 0;
+        let reviewCount = 0;
+
+        PROOF_TASKS.forEach(t => {
+          const st = stMap[t.id] || 'pending';
+          const hasMedia = medSet.has(t.id);
+          if (st === 'approved') approvedCount++;
+          if (st === 'review') reviewCount++;
+          if ((hasMedia && st !== 'rejected') || st === 'approved') uploadedCount++;
+        });
+
+        summary[d] = { uploadedCount, approvedCount, reviewCount };
+      });
+
+      monthSummary = summary;
+      renderCalendar();
+    }
+
     async function loadDayData(silent = false) {
       const [cRes, mRes] = await Promise.all([
         sb.from('task_checkins').select('*').eq('plan_date', currentDate),
@@ -883,6 +902,17 @@
         mediaByTask[row.task_id].push({ ...row, signedUrl: signedUrlMap[row.storage_path] || '' });
       });
 
+      // Keep currentDate's calendar cell immediately in sync
+      let uploadedCount = 0, approvedCount = 0, reviewCount = 0;
+      PROOF_TASKS.forEach(t => {
+        const st = getStatus(t.id);
+        const hasMedia = (mediaByTask[t.id] || []).length > 0;
+        if (st === 'approved') approvedCount++;
+        if (st === 'review') reviewCount++;
+        if ((hasMedia && st !== 'rejected') || st === 'approved') uploadedCount++;
+      });
+      monthSummary[currentDate] = { uploadedCount, approvedCount, reviewCount };
+
       renderAll();
     }
 
@@ -901,12 +931,14 @@
               toast('收到新上传的打卡凭证 ✨');
             }
           }
+          await loadMonthSummary();
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'task_media' }, async (payload) => {
           const row = payload.new || payload.old;
           if (row && row.plan_date === currentDate) {
             await loadDayData(true);
           }
+          await loadMonthSummary();
         })
         .subscribe((status) => {
           const ind = document.getElementById('live-indicator');
@@ -919,6 +951,20 @@
             txt.textContent = '重连中…';
           }
         });
+    }
+
+    // ========= Switch Date =========
+    async function selectDate(dateStr) {
+      currentDate = dateStr;
+      document.getElementById('date-picker').value = dateStr;
+      const y = Number(dateStr.slice(0, 4));
+      const m = Number(dateStr.slice(5, 7));
+      const monthChanged = (y !== calYear || m !== calMonth);
+      calYear = y;
+      calMonth = m;
+      await loadDayData();
+      if (monthChanged) await loadMonthSummary();
+      else renderCalendar();
     }
 
     // ========= Image Compression & Upload =========
@@ -1000,22 +1046,23 @@
       if (uploaded > 0) {
         const existing = checkinsByTask[taskId];
         if (!existing) {
-          await sb.from('task_checkins').insert({
-            plan_date: currentDate,
-            task_id: taskId,
-            status: 'review'
-          });
+          await sb.from('task_checkins').insert({ plan_date: currentDate, task_id: taskId, status: 'review' });
         } else if (existing.status !== 'approved') {
-          await sb.from('task_checkins')
-            .update({ status: 'review' })
-            .eq('plan_date', currentDate)
-            .eq('task_id', taskId);
+          await sb.from('task_checkins').update({ status: 'review' }).eq('plan_date', currentDate).eq('task_id', taskId);
         }
-        toast(`已上传 ${uploaded} 份凭证，女朋友马上能看到 ✨`);
       }
 
       uploadingTasks.delete(taskId);
       await loadDayData(true);
+
+      if (uploaded > 0) {
+        const doneCount = monthSummary[currentDate]?.uploadedCount || 0;
+        if (doneCount === PROOF_TOTAL) {
+          toast('🎉 今日 6 项任务已全部上传，日历已自动打勾 ✓');
+        } else {
+          toast(`已上传 ${uploaded} 份凭证（今日进度 ${doneCount}/${PROOF_TOTAL}）`);
+        }
+      }
     }
 
     async function deleteMedia(mediaRow) {
@@ -1026,16 +1073,13 @@
       const remain = (mediaByTask[mediaRow.task_id] || []).filter(m => m.id !== mediaRow.id);
       const existing = checkinsByTask[mediaRow.task_id];
       if (remain.length === 0 && existing && existing.status === 'review') {
-        await sb.from('task_checkins')
-          .update({ status: 'pending' })
-          .eq('plan_date', currentDate)
-          .eq('task_id', mediaRow.task_id);
+        await sb.from('task_checkins').update({ status: 'pending' }).eq('plan_date', currentDate).eq('task_id', mediaRow.task_id);
       }
       toast('已删除凭证');
       await loadDayData(true);
     }
 
-    // ========= Check-in Updates =========
+    // ========= Check-in & One-Click Approve All =========
     async function saveUploaderNote(taskId, note) {
       const existing = checkinsByTask[taskId];
       if (!existing) {
@@ -1046,10 +1090,7 @@
           uploader_note: note
         });
       } else {
-        await sb.from('task_checkins')
-          .update({ uploader_note: note })
-          .eq('plan_date', currentDate)
-          .eq('task_id', taskId);
+        await sb.from('task_checkins').update({ uploader_note: note }).eq('plan_date', currentDate).eq('task_id', taskId);
       }
       toast('说明已更新');
       await loadDayData(true);
@@ -1064,26 +1105,60 @@
       if (reviewerNote !== undefined) payload.reviewer_note = reviewerNote;
 
       if (!existing) {
-        await sb.from('task_checkins').insert({
-          plan_date: currentDate,
-          task_id: taskId,
-          ...payload
-        });
+        await sb.from('task_checkins').insert({ plan_date: currentDate, task_id: taskId, ...payload });
       } else {
-        await sb.from('task_checkins')
-          .update(payload)
-          .eq('plan_date', currentDate)
-          .eq('task_id', taskId);
+        await sb.from('task_checkins').update(payload).eq('plan_date', currentDate).eq('task_id', taskId);
       }
 
-      if (status === 'approved') toast('已打勾验收通过 ✓');
-      else if (status === 'rejected') toast('已退回，等待男友补传凭证');
-      else toast('已取消打勾');
-
       await loadDayData(true);
+      const appCnt = monthSummary[currentDate]?.approvedCount || 0;
+      if (status === 'approved' && appCnt === PROOF_TOTAL) {
+        toast('🎉 今日全部任务已打勾验收，日历已自动打勾 ✓');
+      } else if (status === 'approved') {
+        toast('已打勾验收通过 ✓');
+      } else if (status === 'rejected') {
+        toast('已退回，等待男友补传凭证');
+      } else {
+        toast('已取消打勾');
+      }
     }
 
-    // ========= Dialog Helper =========
+    async function approveAllToday() {
+      const btn = document.getElementById('btn-approve-all');
+      const unapproved = PROOF_TASKS.filter(t => getStatus(t.id) !== 'approved');
+      if (unapproved.length === 0) {
+        toast('今日 6 项必打卡任务已全部打勾 ✓');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '打勾中…';
+      const nowIso = new Date().toISOString();
+      const upsertRows = unapproved.map(t => {
+        const old = checkinsByTask[t.id];
+        return {
+          plan_date: currentDate,
+          task_id: t.id,
+          status: 'approved',
+          uploader_note: old?.uploader_note || '',
+          reviewer_note: old?.reviewer_note || '',
+          reviewed_at: nowIso
+        };
+      });
+
+      const { error } = await sb.from('task_checkins').upsert(upsertRows, { onConflict: 'plan_date,task_id' });
+      btn.disabled = false;
+      if (error) {
+        toast(`一键打勾失败：${error.message}`);
+        renderStats();
+        return;
+      }
+
+      await loadDayData(true);
+      toast(`🎉 已一键打勾全部 ${unapproved.length} 项，${currentDate} 日历已打勾 ✓`);
+    }
+
+    // ========= Dialog & Lightbox =========
     function openNoteDialog({ title, desc, placeholder, defaultVal = '', onOk }) {
       const modal = document.getElementById('note-modal');
       const inp = document.getElementById('nm-input');
@@ -1101,7 +1176,6 @@
       inp.onkeydown = (e) => { if (e.key === 'Enter') submit(); if (e.key === 'Escape') close(); };
     }
 
-    // ========= Lightbox =========
     let lb = { taskId: null, idx: 0 };
     function openLightbox(taskId, idx) {
       lb = { taskId, idx };
@@ -1132,14 +1206,11 @@
       stage.innerHTML = '';
       if (m.media_type === 'video') {
         const v = document.createElement('video');
-        v.src = m.signedUrl;
-        v.controls = true;
-        v.playsInline = true;
+        v.src = m.signedUrl; v.controls = true; v.playsInline = true;
         stage.appendChild(v);
       } else {
         const img = document.createElement('img');
-        img.src = m.signedUrl;
-        img.alt = m.file_name;
+        img.src = m.signedUrl; img.alt = m.file_name;
         stage.appendChild(img);
       }
 
@@ -1186,7 +1257,7 @@
       }
     }
 
-    // ========= Render =========
+    // ========= Render Calendar, Stats, Table =========
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -1195,40 +1266,133 @@
       return (checkinsByTask[taskId] && checkinsByTask[taskId].status) || 'pending';
     }
 
+    function renderCalendar() {
+      document.getElementById('cal-month-title').textContent = `${calYear}年${calMonth}月`;
+      const grid = document.getElementById('cal-grid');
+      grid.innerHTML = '';
+
+      const firstDow = (new Date(calYear, calMonth - 1, 1).getDay() + 6) % 7; // Mon=0 .. Sun=6
+      const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+      const today = todayStr();
+
+      for (let i = 0; i < firstDow; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-cell empty';
+        grid.appendChild(blank);
+      }
+
+      let monthDoneDays = 0;
+      const ym = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${ym}-${String(day).padStart(2, '0')}`;
+        const info = monthSummary[dateStr] || { uploadedCount: 0, approvedCount: 0, reviewCount: 0 };
+        const uploaderDone = info.uploadedCount >= PROOF_TOTAL;
+        const reviewerDone = info.approvedCount >= PROOF_TOTAL;
+
+        const isRoleDone = currentRole === 'reviewer' ? reviewerDone : uploaderDone;
+        if (isRoleDone) monthDoneDays++;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = [
+          'cal-cell',
+          dateStr === currentDate ? 'is-selected' : '',
+          currentRole === 'reviewer'
+            ? (reviewerDone ? 'is-done-reviewer' : '')
+            : (reviewerDone ? 'is-done-reviewer' : (uploaderDone ? 'is-done-uploader' : ''))
+        ].filter(Boolean).join(' ');
+
+        let markHtml = '<span class="cal-mark"></span>';
+        if (currentRole === 'reviewer') {
+          if (reviewerDone) {
+            markHtml = `<span class="cal-mark"><span class="cal-check-badge reviewer" title="今日已全部打勾 ✓">✓</span></span>`;
+          } else if (info.approvedCount > 0 || info.reviewCount > 0) {
+            const cls = info.reviewCount > 0 ? 'cal-partial has-review' : 'cal-partial';
+            markHtml = `<span class="cal-mark"><span class="${cls}">${info.approvedCount}/${PROOF_TOTAL}</span></span>`;
+          }
+        } else {
+          if (uploaderDone) {
+            const cls = reviewerDone ? 'reviewer' : 'uploader';
+            const title = reviewerDone ? '已全传且女朋友已全部打勾 ✓' : '今日 6 项已全部上传 ✓';
+            markHtml = `<span class="cal-mark"><span class="cal-check-badge ${cls}" title="${title}">✓</span></span>`;
+          } else if (info.uploadedCount > 0) {
+            markHtml = `<span class="cal-mark"><span class="cal-partial">${info.uploadedCount}/${PROOF_TOTAL}</span></span>`;
+          }
+        }
+
+        cell.innerHTML = `
+          ${dateStr === today ? '<span class="cal-today-tag">今</span>' : ''}
+          <span class="cal-day-num">${day}</span>
+          ${markHtml}
+        `;
+        cell.onclick = () => selectDate(dateStr);
+        grid.appendChild(cell);
+      }
+
+      const streakPill = document.getElementById('cal-streak-pill');
+      const legend = document.getElementById('cal-legend-text');
+      if (currentRole === 'reviewer') {
+        streakPill.className = 'cal-streak-pill';
+        streakPill.textContent = `本月已全部打勾 ${monthDoneDays} 天`;
+        legend.textContent = '绿色 ✓ = 当天 6 项任务已全部打勾验收；数字 = 已打勾进度（橙色表示有待审核凭证）';
+      } else {
+        streakPill.className = 'cal-streak-pill uploader-mode';
+        streakPill.textContent = `本月已全部上传 ${monthDoneDays} 天`;
+        legend.textContent = '蓝色 ✓ = 当天 6 项已全部上传完成；变成绿色 ✓ = 女朋友也全部打勾验收通过';
+      }
+    }
+
     function getVisibleRows() {
       return SCHEDULE.filter(item => {
         if (!showBuffer && item.isBuffer) return false;
         if (currentFilter === 'all') return true;
+        if (currentFilter === 'proof') return item.requiresProof;
         if (['review', 'approved', 'pending'].includes(currentFilter)) {
-          if (item.isBuffer) return false;
+          if (!item.requiresProof) return false;
           const st = getStatus(item.id);
           if (currentFilter === 'pending') return st === 'pending' || st === 'rejected';
           return st === currentFilter;
         }
-        return item.category === currentFilter;
+        return true;
       });
     }
 
     function renderStats() {
-      const core = SCHEDULE.filter(i => !i.isBuffer);
-      let approved = 0, review = 0, mediaCount = 0;
-      core.forEach(item => {
+      let approved = 0, review = 0, uploaded = 0, mediaCount = 0;
+      PROOF_TASKS.forEach(item => {
         const st = getStatus(item.id);
+        const cnt = (mediaByTask[item.id] || []).length;
+        mediaCount += cnt;
         if (st === 'approved') approved++;
         if (st === 'review') review++;
-        mediaCount += (mediaByTask[item.id] || []).length;
+        if ((cnt > 0 && st !== 'rejected') || st === 'approved') uploaded++;
       });
-      const pctA = Math.round((approved / core.length) * 100);
-      const pctR = Math.round((review / core.length) * 100);
+
+      const pctA = Math.round((approved / PROOF_TOTAL) * 100);
+      const pctR = Math.round((review / PROOF_TOTAL) * 100);
       document.getElementById('bar-approved').style.width = pctA + '%';
       document.getElementById('bar-review').style.width = pctR + '%';
+      document.getElementById('inline-uploaded').textContent = uploaded;
       document.getElementById('inline-approved').textContent = approved;
-      document.getElementById('inline-review').textContent = review;
       document.getElementById('kpi-approved').textContent = approved;
       document.getElementById('kpi-pct').textContent = `验收完成率 ${pctA}%`;
       document.getElementById('kpi-review').textContent = review;
       document.getElementById('kpi-media').textContent = mediaCount;
       document.getElementById('filter-review-cnt').textContent = review > 0 ? `(${review})` : '';
+
+      // Update Girlfriend's One-Click Approve All button
+      if (currentRole === 'reviewer') {
+        const btn = document.getElementById('btn-approve-all');
+        const remain = PROOF_TOTAL - approved;
+        if (remain === 0) {
+          btn.textContent = '✓ 今日已全部打勾';
+          btn.disabled = true;
+        } else {
+          btn.textContent = `✓ 一键全部打勾 (${remain})`;
+          btn.disabled = false;
+        }
+      }
 
       document.querySelectorAll('.pill-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.filter === currentFilter);
@@ -1254,6 +1418,7 @@
 
         const tr = document.createElement('tr');
         if (item.isBuffer) tr.className = 'row-buffer';
+        else if (!item.requiresProof) tr.className = 'row-routine';
         else if (rec.status === 'approved') tr.className = 'row-approved';
         else if (rec.status === 'review') tr.className = 'row-review';
 
@@ -1265,14 +1430,14 @@
             <span style="font-size:12px;font-weight:700;color:var(--muted);">${item.period}</span>
             <span class="dur-tag mono">${item.duration}</span>
           </div>
-          <div class="mono" style="margin-top:4px;font-size:14px;font-weight:${item.isBuffer ? 500 : 700};color:${item.isBuffer ? 'var(--muted)' : 'var(--text)'};">${item.time}</div>
+          <div class="mono" style="margin-top:4px;font-size:14px;font-weight:${item.requiresProof ? 700 : 500};color:${item.requiresProof ? 'var(--text)' : 'var(--muted)'};">${item.time}</div>
         `;
 
         // 2. Task
         const td2 = document.createElement('td');
         td2.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
-            <span style="font-size:14px;font-weight:${item.isBuffer ? 500 : 700};${item.isBuffer ? 'font-style:italic;color:var(--muted);' : ''}${rec.status === 'approved' ? 'text-decoration:line-through;opacity:0.75;' : ''}">${esc(item.task)}</span>
+            <span style="font-size:14px;font-weight:${item.requiresProof ? 700 : 600};${item.isBuffer ? 'font-style:italic;color:var(--muted);' : ''}${item.requiresProof && rec.status === 'approved' ? 'text-decoration:line-through;opacity:0.75;' : ''}">${esc(item.task)}</span>
             <span class="cat-badge cat-${item.category}">${item.category}</span>
           </div>
           <div style="margin-top:4px;font-size:12px;color:var(--muted);">${esc(item.tip)}</div>
@@ -1282,6 +1447,8 @@
         const td3 = document.createElement('td');
         if (item.isBuffer) {
           td3.innerHTML = `<span style="font-size:12px;color:var(--muted);font-style:italic;">弹性缓冲时间，无需上传</span>`;
+        } else if (!item.requiresProof) {
+          td3.innerHTML = `<span style="font-size:12px;color:var(--muted);">日常作息 · 免上传凭证</span>`;
         } else {
           const strip = document.createElement('div');
           strip.className = 'media-strip';
@@ -1336,7 +1503,6 @@
 
           td3.appendChild(strip);
 
-          // Notes
           const notes = document.createElement('div');
           if (rec.uploader_note) {
             const c = document.createElement('span');
@@ -1368,12 +1534,12 @@
           if (notes.childElementCount) td3.appendChild(notes);
         }
 
-        // 4. Review / Check-off Column
+        // 4. Review Column
         const td4 = document.createElement('td');
         td4.className = 'td-review-cell';
         td4.style.textAlign = 'right';
 
-        if (item.isBuffer) {
+        if (!item.requiresProof) {
           td4.innerHTML = `<span style="font-size:12px;color:var(--muted);">—</span>`;
         } else {
           const col = document.createElement('div');
@@ -1428,7 +1594,7 @@
             col.appendChild(sub);
           } else {
             const map = {
-              pending:  { text: '未提交', cls: 'st-pending', sub: '完成后上传照片/视频' },
+              pending:  { text: '未上传', cls: 'st-pending', sub: '完成后上传照片/视频' },
               review:   { text: '待审核', cls: 'st-review', sub: '等待女朋友打勾验收' },
               approved: { text: `已打勾 ✓ ${fmtTime(rec.reviewed_at)}`, cls: 'st-approved', sub: '女朋友已验收通过' },
               rejected: { text: '已退回重传', cls: 'st-rejected', sub: '请按提示补传照片/视频' }
@@ -1448,6 +1614,7 @@
 
     function renderAll() {
       renderStats();
+      renderCalendar();
       renderTable();
     }
 
@@ -1462,8 +1629,9 @@
 
     function stText(item) {
       if (item.isBuffer) return '缓冲';
+      if (!item.requiresProof) return '免上传';
       const st = getStatus(item.id);
-      return { pending: '未提交', review: '待审核', approved: '✓ 已打勾通过', rejected: '已退回重传' }[st];
+      return { pending: '未上传', review: '待审核', approved: '✓ 已打勾通过', rejected: '已退回重传' }[st];
     }
 
     function exportCSV() {
@@ -1474,7 +1642,7 @@
         ...rows.map(r => {
           const rec = checkinsByTask[r.id] || {};
           const cnt = (mediaByTask[r.id] || []).length;
-          return [currentDate, r.period, r.time, r.duration, r.task, r.category, r.isBuffer ? '—' : `${cnt}份`, rec.uploader_note || '', stText(r), rec.reviewer_note || ''].map(q).join(',');
+          return [currentDate, r.period, r.time, r.duration, r.task, r.category, r.requiresProof ? `${cnt}份` : '免上传', rec.uploader_note || '', stText(r), rec.reviewer_note || ''].map(q).join(',');
         })
       ];
       dlBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), `每日打卡审核表_${currentDate}.csv`);
@@ -1518,8 +1686,8 @@
       sr += `<row r="2" ht="24" customHeight="1">${['时段','时间段','时长','计划事项','分类','凭证数','完成说明','审核状态','女朋友评语'].map((h,i)=>xCell(cols[i]+'2',h,2)).join('')}</row>`;
       rows.forEach((item, idx) => {
         const r = idx + 3, rec = checkinsByTask[item.id] || {}, cnt = (mediaByTask[item.id] || []).length;
-        const sc = item.isBuffer ? 5 : 3, sl = item.isBuffer ? 6 : 4;
-        sr += `<row r="${r}" ht="24" customHeight="1">${xCell('A'+r,item.period,sc)}${xCell('B'+r,item.time,sc)}${xCell('C'+r,item.duration,sc)}${xCell('D'+r,item.task,sl)}${xCell('E'+r,item.category,sc)}${xCell('F'+r,item.isBuffer?'—':`${cnt}份`,sc)}${xCell('G'+r,rec.uploader_note||item.tip,sl)}${xCell('H'+r,stText(item),sc)}${xCell('I'+r,rec.reviewer_note||'',sl)}</row>`;
+        const sc = !item.requiresProof ? 5 : 3, sl = !item.requiresProof ? 6 : 4;
+        sr += `<row r="${r}" ht="24" customHeight="1">${xCell('A'+r,item.period,sc)}${xCell('B'+r,item.time,sc)}${xCell('C'+r,item.duration,sc)}${xCell('D'+r,item.task,sl)}${xCell('E'+r,item.category,sc)}${xCell('F'+r,item.requiresProof?`${cnt}份`:'免上传',sc)}${xCell('G'+r,rec.uploader_note||item.tip,sl)}${xCell('H'+r,stText(item),sc)}${xCell('I'+r,rec.reviewer_note||'',sl)}</row>`;
       });
       const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="10"/><name val="Microsoft YaHei"/></font><font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font><font><b/><sz val="10"/><color rgb="FF1E293B"/><name val="Microsoft YaHei"/></font><font><i/><sz val="9.5"/><color rgb="FF64748B"/><name val="Microsoft YaHei"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/></border><border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf></cellXfs></styleSheet>`;
       const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="16" customWidth="1"/><col min="3" max="3" width="9" customWidth="1"/><col min="4" max="4" width="20" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="32" customWidth="1"/><col min="8" max="8" width="15" customWidth="1"/><col min="9" max="9" width="22" customWidth="1"/></cols><sheetData>${sr}</sheetData><mergeCells count="1"><mergeCell ref="A1:I1"/></mergeCells></worksheet>`;
@@ -1548,11 +1716,11 @@
       ctx.fillStyle = card; ctx.strokeStyle = bd; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 18); ctx.fill(); ctx.stroke();
 
-      const okCnt = SCHEDULE.filter(i => !i.isBuffer && getStatus(i.id) === 'approved').length;
+      const okCnt = PROOF_TASKS.filter(i => getStatus(i.id) === 'approved').length;
       ctx.fillStyle = fg; ctx.font = `700 22px ${font}`;
       ctx.fillText(`每日高效计划表 · 验收单（${currentDate}）`, pad + 26, pad + 44);
       ctx.fillStyle = mut; ctx.font = `400 13px ${font}`;
-      ctx.fillText(`女朋友已打勾验收：${okCnt} / 11 项  ·  学习 4.0h · 投简历 150 份 · 锻炼 2.0h`, pad + 26, pad + 72);
+      ctx.fillText(`女朋友已打勾验收：${okCnt} / ${PROOF_TOTAL} 项  ·  学习 4.0h · 投简历 150 份 · 锻炼 2.0h`, pad + 26, pad + 72);
 
       const ty = pad + topH;
       ctx.fillStyle = soft; ctx.fillRect(pad + 1, ty, W - pad * 2 - 2, thH);
@@ -1565,12 +1733,12 @@
         const rec = checkinsByTask[item.id] || {}, cnt = (mediaByTask[item.id] || []).length;
         ctx.strokeStyle = bd; ctx.beginPath(); ctx.moveTo(pad + 14, y + rowH); ctx.lineTo(W - pad - 14, y + rowH); ctx.stroke();
         ctx.fillStyle = fg; ctx.font = `600 13px ${font}`; ctx.fillText(item.period, x[0], my);
-        ctx.fillStyle = item.isBuffer ? mut : fg; ctx.font = `500 12.5px monospace`; ctx.fillText(item.time, x[1], my);
+        ctx.fillStyle = item.requiresProof ? fg : mut; ctx.font = `500 12.5px monospace`; ctx.fillText(item.time, x[1], my);
         ctx.font = `${item.isBuffer ? 'italic 400' : '600'} 13px ${font}`; ctx.fillText(item.task, x[2], my);
         ctx.fillStyle = mut; ctx.font = `500 12px ${font}`; ctx.fillText(item.category, x[3], my);
-        ctx.fillText(item.isBuffer ? '—' : `${cnt} 份`, x[4], my);
+        ctx.fillText(item.requiresProof ? `${cnt} 份` : '免上传', x[4], my);
         const st = getStatus(item.id);
-        ctx.fillStyle = st === 'approved' ? '#10b981' : st === 'review' ? '#f59e0b' : st === 'rejected' ? '#ef4444' : mut;
+        ctx.fillStyle = !item.requiresProof ? mut : (st === 'approved' ? '#10b981' : st === 'review' ? '#f59e0b' : st === 'rejected' ? '#ef4444' : mut);
         ctx.font = `700 12.5px ${font}`; ctx.fillText(stText(item), x[5], my);
         ctx.fillStyle = mut; ctx.font = `400 12px ${font}`; ctx.fillText((rec.reviewer_note || rec.uploader_note || '').slice(0, 16), x[6], my);
       });
@@ -1578,7 +1746,7 @@
       c.toBlob(b => { if (b) { dlBlob(b, `每日验收单_${currentDate}.png`); toast('已导出高清图 PNG'); } }, 'image/png');
     }
 
-    // ========= Bind Events =========
+    // ========= Events =========
     document.getElementById('login-tab-uploader').onclick = () => {
       loginSelectedRole = 'uploader';
       document.getElementById('login-tab-uploader').className = 'role-tab active-uploader';
@@ -1615,25 +1783,41 @@
       toast('已退出当前身份');
     };
 
+    document.getElementById('btn-approve-all').onclick = approveAllToday;
+
     document.getElementById('btn-refresh').onclick = async () => {
-      await loadDayData();
+      await Promise.all([loadDayData(), loadMonthSummary()]);
       toast('已同步最新状态');
     };
 
     document.getElementById('date-picker').onchange = (e) => {
-      if (e.target.value) { currentDate = e.target.value; loadDayData(); }
+      if (e.target.value) selectDate(e.target.value);
     };
     document.getElementById('btn-prev-day').onclick = () => {
       const d = new Date(currentDate + 'T12:00:00'); d.setDate(d.getDate() - 1);
-      currentDate = d.toISOString().slice(0, 10);
-      document.getElementById('date-picker').value = currentDate;
-      loadDayData();
+      selectDate(d.toISOString().slice(0, 10));
     };
     document.getElementById('btn-next-day').onclick = () => {
       const d = new Date(currentDate + 'T12:00:00'); d.setDate(d.getDate() + 1);
-      currentDate = d.toISOString().slice(0, 10);
-      document.getElementById('date-picker').value = currentDate;
-      loadDayData();
+      selectDate(d.toISOString().slice(0, 10));
+    };
+
+    // Calendar month nav
+    document.getElementById('btn-cal-prev').onclick = () => {
+      calMonth--;
+      if (calMonth < 1) { calMonth = 12; calYear--; }
+      loadMonthSummary();
+    };
+    document.getElementById('btn-cal-next').onclick = () => {
+      calMonth++;
+      if (calMonth > 12) { calMonth = 1; calYear++; }
+      loadMonthSummary();
+    };
+    document.getElementById('btn-cal-today').onclick = () => selectDate(todayStr());
+    document.getElementById('btn-cal-toggle').onclick = () => {
+      calCollapsed = !calCollapsed;
+      document.getElementById('cal-body').classList.toggle('hidden', calCollapsed);
+      document.getElementById('btn-cal-toggle').textContent = calCollapsed ? '展开日历' : '收起';
     };
 
     document.querySelectorAll('.pill-btn').forEach(b => {
@@ -1659,7 +1843,10 @@
     document.getElementById('btn-csv').onclick = exportCSV;
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && currentRole) loadDayData(true);
+      if (document.visibilityState === 'visible' && currentRole) {
+        loadDayData(true);
+        loadMonthSummary();
+      }
     });
 
     // ========= Boot =========
