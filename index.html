@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日打卡" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>每日高效计划表 · 双人打卡审核</title>
   <style>
     :root {
@@ -775,6 +782,8 @@
       const raw = (location.hash || '').replace(/^#/, '');
       if (!raw) return null;
       const params = new URLSearchParams(raw);
+      if (params.get('r')) return { role: 'reviewer', key: params.get('r') };
+      if (params.get('u')) return { role: 'uploader', key: params.get('u') };
       const role = params.get('role');
       const key = params.get('k');
       if ((role === 'uploader' || role === 'reviewer') && key) return { role, key };
