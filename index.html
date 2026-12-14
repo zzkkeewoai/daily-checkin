@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>每日高效计划表 · 双人打卡审核</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.13);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.13);
+      --orange: #f97316;
+      --orange-soft: rgba(249, 115, 22, 0.13);
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      --radius: 18px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #273549;
+      --border-soft: #1f2b3d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --orange: #fb923c;
+      --orange-soft: rgba(251, 146, 60, 0.16);
+      --shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Login Gate */
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px;
+    }
+    .auth-title { font-size: 22px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .auth-sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .role-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .role-tab.active-uploader { background: var(--primary); color: #fff; }
+    .role-tab.active-reviewer { background: var(--success); color: #fff; }
+
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .input:focus { border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { opacity: 0.92; background: var(--success); }
+    .btn-danger-ghost { color: var(--danger); border-color: transparent; background: transparent; padding: 5px 8px; font-size: 12px; }
+    .btn-danger-ghost:hover:not(:disabled) { background: var(--danger-soft); }
+    .btn-ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 6px 10px; font-size: 12px; }
+    .btn-ghost:hover:not(:disabled) { color: var(--text); background: var(--surface-soft); }
+
+    /* Header */
+    .header-card { padding: 20px; margin-bottom: 16px; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .page-title { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .role-pill.uploader { background: var(--primary-soft); color: var(--primary); }
+    .role-pill.reviewer { background: var(--success-soft); color: var(--success); }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .live-dot i {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+
+    .toolbar-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .date-nav {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .date-nav button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 7px 11px; cursor: pointer; font-size: 12px;
+    }
+    .date-nav button:hover { color: var(--text); background: var(--surface); }
+    .date-nav input[type="date"] {
+      border: 0; background: transparent; color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; font-weight: 700; padding: 6px 6px; outline: none;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-fill-ok { background: var(--success); height: 100%; transition: width .3s ease; }
+    .progress-fill-rev { background: var(--warning); opacity: 0.78; height: 100%; transition: width .3s ease; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card { padding: 14px 16px; }
+    .kpi-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+    .kpi-val {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .kpi-unit { font-size: 12px; font-weight: 500; color: var(--muted); font-family: inherit; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .pill-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .pill-btn.active { background: var(--primary); color: #fff; }
+
+    /* Schedule Table (Desktop) & Card List (Mobile) */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.schedule { width: 100%; border-collapse: collapse; text-align: left; }
+    table.schedule thead th {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.schedule tbody tr {
+      border-bottom: 1px solid var(--border-soft);
+      transition: background .15s;
+    }
+    table.schedule tbody tr:last-child { border-bottom: 0; }
+    table.schedule tbody tr:hover { background: rgba(148, 163, 184, 0.05); }
+    table.schedule tbody tr.row-approved { background: rgba(16, 185, 129, 0.045); }
+    table.schedule tbody tr.row-review { background: rgba(245, 158, 11, 0.045); }
+    table.schedule tbody tr.row-buffer { opacity: 0.7; }
+    table.schedule td { padding: 14px; vertical-align: top; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .dur-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cat-求职 { background: var(--warning-soft); color: var(--warning); }
+    .cat-学习 { background: var(--primary-soft); color: var(--primary); }
+    .cat-锻炼 { background: var(--success-soft); color: var(--success); }
+    .cat-生活 { background: var(--orange-soft); color: var(--orange); }
+    .cat-休息 { background: var(--purple-soft); color: var(--purple); }
+    .cat-缓冲 { background: var(--surface-soft); color: var(--muted); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .st-pending { background: var(--surface-soft); color: var(--muted); }
+    .st-review { background: var(--warning-soft); color: var(--warning); }
+    .st-approved { background: var(--success-soft); color: var(--success); }
+    .st-rejected { background: var(--danger-soft); color: var(--danger); }
+
+    /* Media Thumbnails */
+    .media-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .thumb {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb .play-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.32);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .thumb .play-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(0,0,0,0.72); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; padding-left: 2px;
+    }
+    .thumb .del-x {
+      position: absolute; top: 3px; right: 3px;
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 0; background: rgba(0,0,0,0.72); color: #fff;
+      font-size: 12px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .upload-tile {
+      height: 62px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .upload-tile:hover { border-color: var(--primary); }
+
+    .note-chip {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text);
+      margin-top: 6px;
+      margin-right: 6px;
+      word-break: break-word;
+    }
+    .note-chip.rev-ok { background: var(--success-soft); color: var(--success); }
+    .note-chip.rev-rej { background: var(--danger-soft); color: var(--danger); }
+
+    /* Reviewer Big Check Button */
+    .tick-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: all .15s;
+    }
+    .tick-box:hover { border-color: var(--success); }
+    .tick-box.checked {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .tick-input {
+      appearance: none; -webkit-appearance: none;
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid var(--muted);
+      background: var(--surface);
+      display: inline-grid; place-content: center;
+      cursor: pointer; margin: 0; flex-shrink: 0;
+      transition: all .15s;
+    }
+    .tick-input:checked { background: var(--success); border-color: var(--success); }
+    .tick-input:checked::after {
+      content: "";
+      width: 10px; height: 5px;
+      border-left: 2.5px solid #fff;
+      border-bottom: 2.5px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-stage {
+      background: #090d16;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 240px; max-height: 62vh; padding: 12px; overflow: hidden;
+    }
+    .modal-stage img, .modal-stage video {
+      max-width: 100%; max-height: 58vh; border-radius: 10px; object-fit: contain;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .22s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Mobile Card Layout (< 820px) */
+    @media (max-width: 820px) {
+      .container { padding: 12px 12px 44px; }
+      .header-card { padding: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      table.schedule, table.schedule thead, table.schedule tbody, table.schedule tr, table.schedule td {
+        display: block; width: 100%;
+      }
+      table.schedule thead { display: none; }
+      table.schedule tbody tr {
+        padding: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      table.schedule td { padding: 5px 0; }
+      .td-review-cell {
+        text-align: left !important;
+        margin-top: 8px;
+        padding-top: 10px !important;
+        border-top: 1px dashed var(--border-soft);
+      }
+      .review-align { align-items: flex-start !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Splash -->
+  <div id="loading-view" class="auth-gate">
+    <div class="card auth-card" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">✨</div>
+      <div style="font-size:15px;font-weight:700;">正在连接双人打卡空间…</div>
+      <div id="loading-sub" style="font-size:12px;color:var(--muted);margin-top:6px;">验证专属身份与同步最新记录</div>
+    </div>
+  </div>
+
+  <!-- Manual Passcode Login Gate (only shown if no hash link & no saved session) -->
+  <div id="auth-view" class="auth-gate hidden">
+    <div class="card auth-card">
+      <h1 class="auth-title">每日打卡审核空间</h1>
+      <p class="auth-sub">私密双人空间 · 请选择身份并输入专属口令，或直接点专属链接免输登录</p>
+
+      <div class="role-tabs">
+        <button id="login-tab-uploader" type="button" class="role-tab active-uploader">📤 上传者（我）</button>
+        <button id="login-tab-reviewer" type="button" class="role-tab">✅ 审核员（女朋友）</button>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <input id="login-passcode" type="password" class="input" placeholder="输入对应身份的专属口令" autocomplete="current-password" />
+      </div>
+      <p id="login-error" class="hidden" style="color:var(--danger);font-size:12px;margin:0 0 12px;"></p>
+
+      <button id="btn-login-submit" type="button" class="btn btn-primary" style="width:100%;padding:11px;">进入打卡表</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app-view" class="container hidden">
+
+    <!-- Header Card -->
+    <div class="card header-card">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <h1 class="page-title">每日高效计划表</h1>
+            <span id="role-badge" class="role-pill uploader">📤 上传者（我）</span>
+            <span class="live-dot"><i id="live-indicator"></i><span id="live-text">实时同步中</span></span>
+          </div>
+          <p id="role-subtitle" style="margin:6px 0 0;font-size:13px;color:var(--muted);"></p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button id="btn-refresh" type="button" class="btn">刷新</button>
+          <button id="btn-theme" type="button" class="btn" title="切换浅色/深色主题">🌙</button>
+          <button id="btn-logout" type="button" class="btn btn-ghost">切换身份</button>
+        </div>
+      </div>
+
+      <!-- Date & Downloads -->
+      <div class="toolbar-row">
+        <div class="date-nav">
+          <button id="btn-prev-day" type="button" aria-label="前一天">◀</button>
+          <input id="date-picker" type="date" />
+          <button id="btn-next-day" type="button" aria-label="后一天">▶</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button id="btn-xlsx" type="button" class="btn btn-primary">下载 Excel</button>
+          <button id="btn-png" type="button" class="btn">高清图 PNG</button>
+          <button id="btn-csv" type="button" class="btn">CSV</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">当日验收进度</span>
+        <div class="progress-track">
+          <div id="bar-approved" class="progress-fill-ok" style="width:0%"></div>
+          <div id="bar-review" class="progress-fill-rev" style="width:0%"></div>
+        </div>
+        <div class="mono" style="font-size:12px;display:flex;gap:12px;">
+          <span style="color:var(--success);font-weight:700;">已打勾 <span id="inline-approved">0</span>/11</span>
+          <span style="color:var(--warning);font-weight:700;">待审核 <span id="inline-review">0</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-label"><span>女朋友已打勾</span><span class="dot" style="background:var(--success);"></span></div>
+        <div class="kpi-val"><span id="kpi-approved">0</span><span class="kpi-unit">/ 11 项</span></div>
+        <div id="kpi-pct" class="kpi-sub">验收完成率 0%</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label"><span>待审核凭证</span><span class="dot" style="background:var(--warning);"></span></div>
+        <div class="kpi-val"><span id="kpi-review">0</span><span class="kpi-unit">项（<span id="kpi-media">0</span> 份）</span></div>
+        <div class="kpi-sub">照片/视频云端实时同步</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label"><span>核心学习 + 锻炼</span><span class="dot" style="background:var(--primary);"></span></div>
+        <div class="kpi-val">4.0h<span class="kpi-unit">学 · 2.0h 练</span></div>
+        <div class="kpi-sub">大模型学习 + 规律运动</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label"><span>求职投递目标</span><span class="dot" style="background:var(--orange);"></span></div>
+        <div class="kpi-val">150<span class="kpi-unit">份 / 天</span></div>
+        <div class="kpi-sub">09:30 - 10:30 高频投递</div>
+      </div>
+    </div>
+
+    <!-- Main Schedule Card -->
+    <div class="card" style="overflow:hidden;">
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button data-filter="all" class="pill-btn active">全部</button>
+          <button data-filter="review" class="pill-btn">待审核 <span id="filter-review-cnt"></span></button>
+          <button data-filter="approved" class="pill-btn">已打勾</button>
+          <button data-filter="pending" class="pill-btn">未提交</button>
+          <button data-filter="求职" class="pill-btn">求职</button>
+          <button data-filter="学习" class="pill-btn">学习</button>
+          <button data-filter="锻炼" class="pill-btn">锻炼</button>
+        </div>
+
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;">
+          <input id="toggle-buffer" type="checkbox" checked style="accent-color:var(--primary);" />
+          显示缓冲间隙
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="schedule">
+          <thead>
+            <tr>
+              <th style="width:165px;">时间段</th>
+              <th style="width:230px;">计划事项 &amp; 分类</th>
+              <th>完成凭证（照片 / 视频）</th>
+              <th id="th-review" style="width:210px;text-align:right;">审核状态</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input -->
+  <input id="media-input" type="file" accept="image/*,video/*" multiple class="hidden" />
+
+  <!-- Media Lightbox Modal -->
+  <div id="lightbox" class="modal-backdrop">
+    <div class="card modal-panel">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <div id="lb-title" style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+          <div id="lb-sub" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+        </div>
+        <button id="lb-close" type="button" class="btn btn-ghost" style="font-size:16px;">✕</button>
+      </div>
+      <div id="lb-stage" class="modal-stage"></div>
+      <div class="modal-foot">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="lb-prev" type="button" class="btn">上一份</button>
+          <span id="lb-count" class="mono" style="font-size:12px;color:var(--muted);">1 / 1</span>
+          <button id="lb-next" type="button" class="btn">下一份</button>
+        </div>
+        <div id="lb-actions" style="display:flex;align-items:center;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note / Reject Dialog -->
+  <div id="note-modal" class="modal-backdrop">
+    <div class="card" style="width:100%;max-width:400px;padding:22px;">
+      <h3 id="nm-title" style="margin:0 0 6px;font-size:16px;font-weight:800;"></h3>
+      <p id="nm-desc" style="margin:0 0 14px;font-size:12px;color:var(--muted);"></p>
+      <input id="nm-input" type="text" class="input" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button id="nm-cancel" type="button" class="btn">取消</button>
+        <button id="nm-ok" type="button" class="btn btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./vendor/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL = 'https://agxrbividwuvhatdjreg.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g_bcRAeOPP3BQUoQ3dGcOw_QuBawasD';
+    const BUCKET = 'checkin-media';
+
+    const SCHEDULE = [
+      { id: 't1',  period: '上午', time: '09:30 - 10:30', duration: '1.0h', task: '投简历（150 份）', category: '求职', isBuffer: false, tip: '集中高频投递，可截图投递统计页上传' },
+      { id: 't2',  period: '上午', time: '10:30 - 12:00', duration: '1.5h', task: '学习大模型知识',   category: '学习', isBuffer: false, tip: '专注原理、架构、论文，可拍笔记或学习截图' },
+      { id: 't3',  period: '上午', time: '12:00 - 13:00', duration: '1.0h', task: '吃午饭',           category: '生活', isBuffer: false, tip: '拍一张午饭照打卡，按时好好吃饭' },
+      { id: 't4',  period: '下午', time: '13:00 - 13:30', duration: '0.5h', task: '午觉',             category: '休息', isBuffer: false, tip: '浅睡 20–30 分钟，恢复下午精力' },
+      { id: 'b1',  period: '下午', time: '13:30 - 14:00', duration: '0.5h', task: '醒神缓冲',         category: '缓冲', isBuffer: true,  tip: '喝水醒神、换运动装备、热身准备' },
+      { id: 't5',  period: '下午', time: '14:00 - 16:00', duration: '2.0h', task: '锻炼',             category: '锻炼', isBuffer: false, tip: '可上传运动记录截图、自拍或锻炼小视频' },
+      { id: 't6',  period: '下午', time: '16:00 - 17:00', duration: '1.0h', task: '学习',             category: '学习', isBuffer: false, tip: '复习上午知识点、刷面试题或代码实操' },
+      { id: 't7',  period: '下午', time: '17:00 - 18:00', duration: '1.0h', task: '煮饭',             category: '生活', isBuffer: false, tip: '拍做饭过程或成品菜品照片/视频' },
+      { id: 'b2',  period: '下午', time: '18:00 - 19:00', duration: '1.0h', task: '自由缓冲',         category: '缓冲', isBuffer: true,  tip: '统一回复 HR 消息、筛选面试邀约或短暂休息' },
+      { id: 't8',  period: '晚上', time: '19:00 - 20:00', duration: '1.0h', task: '吃晚饭',           category: '生活', isBuffer: false, tip: '安心享用晚餐，拍照打卡' },
+      { id: 'b3',  period: '晚上', time: '20:00 - 20:30', duration: '0.5h', task: '饭后消食',         category: '缓冲', isBuffer: true,  tip: '稍微走动、整理桌面，过渡到晚间学习' },
+      { id: 't9',  period: '晚上', time: '20:30 - 22:00', duration: '1.5h', task: '学习',             category: '学习', isBuffer: false, tip: '梳理当日笔记、复盘薄弱点或推进实战项目' },
+      { id: 't10', period: '晚上', time: '22:00 - 23:00', duration: '1.0h', task: '洗澡',             category: '生活', isBuffer: false, tip: '洗漱放松，缓解一天疲劳' },
+      { id: 'b4',  period: '晚上', time: '23:00 - 23:30', duration: '0.5h', task: '睡前准备',         category: '缓冲', isBuffer: true,  tip: '远离强蓝光，静心放空酝酿睡意' },
+      { id: 't11', period: '晚上', time: '23:30',         duration: '—',    task: '睡觉',             category: '休息', isBuffer: false, tip: '准时上床打卡，保证高质量睡眠' }
+    ];
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true }
+    });
+
+    // State
+    let currentRole = null; // 'uploader' | 'reviewer'
+    let currentDate = todayStr();
+    let currentFilter = 'all';
+    let showBuffer = true;
+    let checkinsByTask = {};   // taskId -> row
+    let mediaByTask = {};      // taskId -> [{...row, signedUrl}]
+    let signedUrlMap = {};     // storage_path -> signedUrl
+    let uploadingTasks = new Set();
+    let activeUploadTaskId = null;
+    let realtimeChannel = null;
+    let loginSelectedRole = 'uploader';
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Theme persistence
+    function initTheme() {
+      const saved = localStorage.getItem('couple_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
+    }
+    document.getElementById('btn-theme').onclick = () => {
+      const next = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', next);
+      localStorage.setItem('couple_theme', next ? 'dark' : 'light');
+      document.getElementById('btn-theme').textContent = next ? '☀️' : '🌙';
+    };
+
+    // ========= Auth Flow =========
+    function parseHashAuth() {
+      const raw = (location.hash || '').replace(/^#/, '');
+      if (!raw) return null;
+      const params = new URLSearchParams(raw);
+      const role = params.get('role');
+      const key = params.get('k');
+      if ((role === 'uploader' || role === 'reviewer') && key) {
+        return { role, key };
+      }
+      return null;
+    }
+
+    async function signInAs(role, password) {
+      const email = `${role}@couple.local`;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      return data.user;
+    }
+
+    function showView(which) {
+      document.getElementById('loading-view').classList.toggle('hidden', which !== 'loading');
+      document.getElementById('auth-view').classList.toggle('hidden', which !== 'auth');
+      document.getElementById('app-view').classList.toggle('hidden', which !== 'app');
+    }
+
+    async function enterApp(user) {
+      currentRole = user?.app_metadata?.role || (user?.email?.startsWith('reviewer') ? 'reviewer' : 'uploader');
+      const badge = document.getElementById('role-badge');
+      badge.className = `role-pill ${currentRole}`;
+      if (currentRole === 'reviewer') {
+        badge.textContent = '✅ 审核员（女朋友）';
+        document.getElementById('role-subtitle').textContent = '查看男友上传的照片/视频凭证，满意直接打勾验收 ✓';
+        document.getElementById('th-review').textContent = '审核验收 · 打勾';
+      } else {
+        badge.textContent = '📤 上传者（我）';
+        document.getElementById('role-subtitle').textContent = '每完成一项即可拍照或录视频上传，女朋友手机将实时收到并打勾';
+        document.getElementById('th-review').textContent = '审核状态（女朋友打勾）';
+      }
+
+      document.getElementById('date-picker').value = currentDate;
+      showView('app');
+      await loadDayData();
+      setupRealtime();
+    }
+
+    // ========= Data Loading & Realtime =========
+    async function loadDayData(silent = false) {
+      const [cRes, mRes] = await Promise.all([
+        sb.from('task_checkins').select('*').eq('plan_date', currentDate),
+        sb.from('task_media').select('*').eq('plan_date', currentDate).order('uploaded_at', { ascending: true })
+      ]);
+
+      if (cRes.error || mRes.error) {
+        if (!silent) toast('同步失败，请稍后点击刷新');
+        return;
+      }
+
+      checkinsByTask = {};
+      (cRes.data || []).forEach(row => { checkinsByTask[row.task_id] = row; });
+
+      const mediaRows = mRes.data || [];
+      const pathsToSign = mediaRows.map(m => m.storage_path).filter(p => !signedUrlMap[p]);
+      if (pathsToSign.length > 0) {
+        const { data: signedList } = await sb.storage.from(BUCKET).createSignedUrls(pathsToSign, 3600);
+        if (signedList) {
+          signedList.forEach(item => {
+            if (item.path && item.signedUrl) signedUrlMap[item.path] = item.signedUrl;
+          });
+        }
+      }
+
+      mediaByTask = {};
+      mediaRows.forEach(row => {
+        if (!mediaByTask[row.task_id]) mediaByTask[row.task_id] = [];
+        mediaByTask[row.task_id].push({ ...row, signedUrl: signedUrlMap[row.storage_path] || '' });
+      });
+
+      renderAll();
+    }
+
+    function setupRealtime() {
+      if (realtimeChannel) sb.removeChannel(realtimeChannel);
+      realtimeChannel = sb.channel('couple-checkin-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'task_checkins' }, async (payload) => {
+          const row = payload.new || payload.old;
+          if (row && row.plan_date === currentDate) {
+            await loadDayData(true);
+            if (currentRole === 'uploader' && payload.new?.status === 'approved') {
+              toast('女朋友刚刚打勾验收啦 ✓');
+            } else if (currentRole === 'uploader' && payload.new?.status === 'rejected') {
+              toast('女朋友退回了一项凭证，快看看评语～');
+            } else if (currentRole === 'reviewer' && payload.new?.status === 'review') {
+              toast('收到新上传的打卡凭证 ✨');
+            }
+          }
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'task_media' }, async (payload) => {
+          const row = payload.new || payload.old;
+          if (row && row.plan_date === currentDate) {
+            await loadDayData(true);
+          }
+        })
+        .subscribe((status) => {
+          const ind = document.getElementById('live-indicator');
+          const txt = document.getElementById('live-text');
+          if (status === 'SUBSCRIBED') {
+            ind.style.background = 'var(--success)';
+            txt.textContent = '实时同步中';
+          } else {
+            ind.style.background = 'var(--warning)';
+            txt.textContent = '重连中…';
+          }
+        });
+    }
+
+    // ========= Image Compression & Upload =========
+    function compressImageIfNeeded(file) {
+      return new Promise((resolve) => {
+        if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.size < 450 * 1024) {
+          return resolve(file);
+        }
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1600;
+          const ratio = Math.min(maxDim / img.width, maxDim / img.height, 1);
+          const w = Math.round(img.width * ratio);
+          const h = Math.round(img.height * ratio);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          c.toBlob((blob) => {
+            if (blob && blob.size < file.size) {
+              resolve(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          }, 'image/jpeg', 0.84);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    }
+
+    async function handleUploadFiles(taskId, files) {
+      if (!files || !files.length) return;
+      uploadingTasks.add(taskId);
+      renderTable();
+
+      let uploaded = 0;
+      for (const rawFile of Array.from(files)) {
+        const isVideo = rawFile.type.startsWith('video/');
+        const isImage = rawFile.type.startsWith('image/');
+        if (!isVideo && !isImage) continue;
+
+        if (rawFile.size > 50 * 1024 * 1024) {
+          toast(`「${rawFile.name}」超过 50MB，请拍短一点的视频`);
+          continue;
+        }
+
+        const file = isImage ? await compressImageIfNeeded(rawFile) : rawFile;
+        const ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'jpg')).replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || (isVideo ? 'mp4' : 'jpg');
+        const uid = (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + '_' + Math.random().toString(36).slice(2, 8)));
+        const storagePath = `${currentDate}/${taskId}/${uid}.${ext}`;
+
+        const { error: upErr } = await sb.storage.from(BUCKET).upload(storagePath, file, {
+          contentType: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
+          upsert: false
+        });
+        if (upErr) {
+          toast(`上传失败：${upErr.message}`);
+          continue;
+        }
+
+        const { error: dbErr } = await sb.from('task_media').insert({
+          plan_date: currentDate,
+          task_id: taskId,
+          storage_path: storagePath,
+          media_type: isVideo ? 'video' : 'image',
+          file_name: file.name || (isVideo ? '视频凭证.mp4' : '照片凭证.jpg'),
+          mime_type: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
+          size_bytes: file.size
+        });
+        if (dbErr) {
+          toast(`记录保存失败：${dbErr.message}`);
+          continue;
+        }
+        uploaded++;
+      }
+
+      if (uploaded > 0) {
+        const existing = checkinsByTask[taskId];
+        if (!existing) {
+          await sb.from('task_checkins').insert({
+            plan_date: currentDate,
+            task_id: taskId,
+            status: 'review'
+          });
+        } else if (existing.status !== 'approved') {
+          await sb.from('task_checkins')
+            .update({ status: 'review' })
+            .eq('plan_date', currentDate)
+            .eq('task_id', taskId);
+        }
+        toast(`已上传 ${uploaded} 份凭证，女朋友马上能看到 ✨`);
+      }
+
+      uploadingTasks.delete(taskId);
+      await loadDayData(true);
+    }
+
+    async function deleteMedia(mediaRow) {
+      await sb.storage.from(BUCKET).remove([mediaRow.storage_path]);
+      await sb.from('task_media').delete().eq('id', mediaRow.id);
+      delete signedUrlMap[mediaRow.storage_path];
+
+      const remain = (mediaByTask[mediaRow.task_id] || []).filter(m => m.id !== mediaRow.id);
+      const existing = checkinsByTask[mediaRow.task_id];
+      if (remain.length === 0 && existing && existing.status === 'review') {
+        await sb.from('task_checkins')
+          .update({ status: 'pending' })
+          .eq('plan_date', currentDate)
+          .eq('task_id', mediaRow.task_id);
+      }
+      toast('已删除凭证');
+      await loadDayData(true);
+    }
+
+    // ========= Check-in Updates =========
+    async function saveUploaderNote(taskId, note) {
+      const existing = checkinsByTask[taskId];
+      if (!existing) {
+        await sb.from('task_checkins').insert({
+          plan_date: currentDate,
+          task_id: taskId,
+          status: (mediaByTask[taskId]?.length ? 'review' : 'pending'),
+          uploader_note: note
+        });
+      } else {
+        await sb.from('task_checkins')
+          .update({ uploader_note: note })
+          .eq('plan_date', currentDate)
+          .eq('task_id', taskId);
+      }
+      toast('说明已更新');
+      await loadDayData(true);
+    }
+
+    async function setReviewStatus(taskId, status, reviewerNote = undefined) {
+      const existing = checkinsByTask[taskId];
+      const payload = {
+        status,
+        reviewed_at: status === 'approved' || status === 'rejected' ? new Date().toISOString() : null
+      };
+      if (reviewerNote !== undefined) payload.reviewer_note = reviewerNote;
+
+      if (!existing) {
+        await sb.from('task_checkins').insert({
+          plan_date: currentDate,
+          task_id: taskId,
+          ...payload
+        });
+      } else {
+        await sb.from('task_checkins')
+          .update(payload)
+          .eq('plan_date', currentDate)
+          .eq('task_id', taskId);
+      }
+
+      if (status === 'approved') toast('已打勾验收通过 ✓');
+      else if (status === 'rejected') toast('已退回，等待男友补传凭证');
+      else toast('已取消打勾');
+
+      await loadDayData(true);
+    }
+
+    // ========= Dialog Helper =========
+    function openNoteDialog({ title, desc, placeholder, defaultVal = '', onOk }) {
+      const modal = document.getElementById('note-modal');
+      const inp = document.getElementById('nm-input');
+      document.getElementById('nm-title').textContent = title;
+      document.getElementById('nm-desc').textContent = desc;
+      inp.placeholder = placeholder;
+      inp.value = defaultVal;
+      modal.classList.add('open');
+      setTimeout(() => inp.focus(), 50);
+
+      const close = () => modal.classList.remove('open');
+      const submit = async () => { close(); await onOk(inp.value.trim()); };
+      document.getElementById('nm-cancel').onclick = close;
+      document.getElementById('nm-ok').onclick = submit;
+      inp.onkeydown = (e) => { if (e.key === 'Enter') submit(); if (e.key === 'Escape') close(); };
+    }
+
+    // ========= Lightbox =========
+    let lb = { taskId: null, idx: 0 };
+    function openLightbox(taskId, idx) {
+      lb = { taskId, idx };
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      const st = document.getElementById('lb-stage');
+      st.querySelectorAll('video').forEach(v => v.pause());
+      st.innerHTML = '';
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function renderLightbox() {
+      const task = SCHEDULE.find(t => t.id === lb.taskId);
+      const list = mediaByTask[lb.taskId] || [];
+      if (!task || !list.length) return closeLightbox();
+      lb.idx = Math.max(0, Math.min(lb.idx, list.length - 1));
+      const m = list[lb.idx];
+      const rec = checkinsByTask[lb.taskId] || { status: 'pending' };
+
+      document.getElementById('lb-title').textContent = `${task.task}（${task.time}）`;
+      document.getElementById('lb-sub').textContent = `${m.file_name} · 上传于 ${fmtTime(m.uploaded_at)}${rec.uploader_note ? ' · ' + rec.uploader_note : ''}`;
+      document.getElementById('lb-count').textContent = `${lb.idx + 1} / ${list.length}`;
+      document.getElementById('lb-prev').disabled = lb.idx === 0;
+      document.getElementById('lb-next').disabled = lb.idx === list.length - 1;
+
+      const stage = document.getElementById('lb-stage');
+      stage.innerHTML = '';
+      if (m.media_type === 'video') {
+        const v = document.createElement('video');
+        v.src = m.signedUrl;
+        v.controls = true;
+        v.playsInline = true;
+        stage.appendChild(v);
+      } else {
+        const img = document.createElement('img');
+        img.src = m.signedUrl;
+        img.alt = m.file_name;
+        stage.appendChild(img);
+      }
+
+      const acts = document.getElementById('lb-actions');
+      acts.innerHTML = '';
+      if (currentRole === 'reviewer') {
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = rec.status === 'approved' ? 'btn' : 'btn btn-success';
+        okBtn.textContent = rec.status === 'approved' ? '取消打勾' : '✓ 打勾通过';
+        okBtn.onclick = async () => {
+          const nextSt = rec.status === 'approved' ? (list.length ? 'review' : 'pending') : 'approved';
+          await setReviewStatus(task.id, nextSt);
+          closeLightbox();
+        };
+        acts.appendChild(okBtn);
+
+        const rejBtn = document.createElement('button');
+        rejBtn.type = 'button';
+        rejBtn.className = 'btn btn-danger-ghost';
+        rejBtn.textContent = '↩ 退回重传';
+        rejBtn.onclick = () => {
+          closeLightbox();
+          openNoteDialog({
+            title: `退回「${task.task}」`,
+            desc: '写一句提示，告诉他需要补拍什么：',
+            placeholder: '例如：补拍一张清晰一点的～',
+            defaultVal: rec.reviewer_note || '',
+            onOk: (val) => setReviewStatus(task.id, 'rejected', val || '请补充凭证')
+          });
+        };
+        acts.appendChild(rejBtn);
+      } else if (rec.status !== 'approved') {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger-ghost';
+        delBtn.textContent = '删除此凭证';
+        delBtn.onclick = async () => {
+          await deleteMedia(m);
+          if ((mediaByTask[task.id] || []).length === 0) closeLightbox();
+          else renderLightbox();
+        };
+        acts.appendChild(delBtn);
+      }
+    }
+
+    // ========= Render =========
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getStatus(taskId) {
+      return (checkinsByTask[taskId] && checkinsByTask[taskId].status) || 'pending';
+    }
+
+    function getVisibleRows() {
+      return SCHEDULE.filter(item => {
+        if (!showBuffer && item.isBuffer) return false;
+        if (currentFilter === 'all') return true;
+        if (['review', 'approved', 'pending'].includes(currentFilter)) {
+          if (item.isBuffer) return false;
+          const st = getStatus(item.id);
+          if (currentFilter === 'pending') return st === 'pending' || st === 'rejected';
+          return st === currentFilter;
+        }
+        return item.category === currentFilter;
+      });
+    }
+
+    function renderStats() {
+      const core = SCHEDULE.filter(i => !i.isBuffer);
+      let approved = 0, review = 0, mediaCount = 0;
+      core.forEach(item => {
+        const st = getStatus(item.id);
+        if (st === 'approved') approved++;
+        if (st === 'review') review++;
+        mediaCount += (mediaByTask[item.id] || []).length;
+      });
+      const pctA = Math.round((approved / core.length) * 100);
+      const pctR = Math.round((review / core.length) * 100);
+      document.getElementById('bar-approved').style.width = pctA + '%';
+      document.getElementById('bar-review').style.width = pctR + '%';
+      document.getElementById('inline-approved').textContent = approved;
+      document.getElementById('inline-review').textContent = review;
+      document.getElementById('kpi-approved').textContent = approved;
+      document.getElementById('kpi-pct').textContent = `验收完成率 ${pctA}%`;
+      document.getElementById('kpi-review').textContent = review;
+      document.getElementById('kpi-media').textContent = mediaCount;
+      document.getElementById('filter-review-cnt').textContent = review > 0 ? `(${review})` : '';
+
+      document.querySelectorAll('.pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === currentFilter);
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('schedule-tbody');
+      const rows = getVisibleRows();
+      tbody.innerHTML = '';
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:36px;color:var(--muted);font-size:13px;">当前筛选下暂无任务</td></tr>`;
+        return;
+      }
+
+      const periodColor = { '上午': 'var(--orange)', '下午': 'var(--primary)', '晚上': 'var(--purple)' };
+
+      rows.forEach(item => {
+        const rec = checkinsByTask[item.id] || { status: 'pending', uploader_note: '', reviewer_note: '', reviewed_at: null };
+        const media = mediaByTask[item.id] || [];
+        const isUploading = uploadingTasks.has(item.id);
+
+        const tr = document.createElement('tr');
+        if (item.isBuffer) tr.className = 'row-buffer';
+        else if (rec.status === 'approved') tr.className = 'row-approved';
+        else if (rec.status === 'review') tr.className = 'row-review';
+
+        // 1. Time
+        const td1 = document.createElement('td');
+        td1.innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="dot" style="background:${periodColor[item.period]};"></span>
+            <span style="font-size:12px;font-weight:700;color:var(--muted);">${item.period}</span>
+            <span class="dur-tag mono">${item.duration}</span>
+          </div>
+          <div class="mono" style="margin-top:4px;font-size:14px;font-weight:${item.isBuffer ? 500 : 700};color:${item.isBuffer ? 'var(--muted)' : 'var(--text)'};">${item.time}</div>
+        `;
+
+        // 2. Task
+        const td2 = document.createElement('td');
+        td2.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+            <span style="font-size:14px;font-weight:${item.isBuffer ? 500 : 700};${item.isBuffer ? 'font-style:italic;color:var(--muted);' : ''}${rec.status === 'approved' ? 'text-decoration:line-through;opacity:0.75;' : ''}">${esc(item.task)}</span>
+            <span class="cat-badge cat-${item.category}">${item.category}</span>
+          </div>
+          <div style="margin-top:4px;font-size:12px;color:var(--muted);">${esc(item.tip)}</div>
+        `;
+
+        // 3. Media
+        const td3 = document.createElement('td');
+        if (item.isBuffer) {
+          td3.innerHTML = `<span style="font-size:12px;color:var(--muted);font-style:italic;">弹性缓冲时间，无需上传</span>`;
+        } else {
+          const strip = document.createElement('div');
+          strip.className = 'media-strip';
+
+          media.forEach((m, idx) => {
+            const box = document.createElement('div');
+            box.className = 'thumb';
+            box.title = `点击预览 ${m.file_name}`;
+            if (m.media_type === 'video') {
+              box.innerHTML = `
+                <video src="${m.signedUrl}#t=0.1" muted playsinline preload="metadata"></video>
+                <div class="play-overlay"><span class="play-icon">▶</span></div>
+              `;
+            } else {
+              box.innerHTML = `<img src="${m.signedUrl}" alt="${esc(m.file_name)}" loading="lazy" />`;
+            }
+            box.onclick = () => openLightbox(item.id, idx);
+
+            if (currentRole === 'uploader' && rec.status !== 'approved') {
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'del-x';
+              del.textContent = '×';
+              del.title = '删除凭证';
+              del.onclick = (e) => { e.stopPropagation(); deleteMedia(m); };
+              box.appendChild(del);
+            }
+            strip.appendChild(box);
+          });
+
+          if (currentRole === 'uploader' && rec.status !== 'approved') {
+            const up = document.createElement('button');
+            up.type = 'button';
+            up.className = 'upload-tile';
+            up.disabled = isUploading;
+            up.innerHTML = isUploading
+              ? `<span>⏳ 上传中…</span>`
+              : `<span>📷 ${media.length ? '继续上传' : '上传照片/视频'}</span>`;
+            up.onclick = () => {
+              activeUploadTaskId = item.id;
+              const inp = document.getElementById('media-input');
+              inp.value = '';
+              inp.click();
+            };
+            strip.appendChild(up);
+          } else if (media.length === 0) {
+            const empty = document.createElement('span');
+            empty.style.cssText = 'font-size:12px;color:var(--muted);';
+            empty.textContent = rec.status === 'approved' ? '审核员已直接打勾通过' : '暂未上传照片或视频';
+            strip.appendChild(empty);
+          }
+
+          td3.appendChild(strip);
+
+          // Notes
+          const notes = document.createElement('div');
+          if (rec.uploader_note) {
+            const c = document.createElement('span');
+            c.className = 'note-chip';
+            c.textContent = `我：${rec.uploader_note}`;
+            notes.appendChild(c);
+          }
+          if (currentRole === 'uploader' && rec.status !== 'approved') {
+            const eb = document.createElement('button');
+            eb.type = 'button';
+            eb.className = 'btn btn-ghost';
+            eb.style.marginTop = '4px';
+            eb.textContent = rec.uploader_note ? '改说明' : '+ 写说明';
+            eb.onclick = () => openNoteDialog({
+              title: `完成说明 · ${item.task}`,
+              desc: '补充一句说明，方便女朋友快速验收：',
+              placeholder: '例如：已投 152 份，3 个 HR 已读！',
+              defaultVal: rec.uploader_note || '',
+              onOk: (val) => saveUploaderNote(item.id, val)
+            });
+            notes.appendChild(eb);
+          }
+          if (rec.reviewer_note) {
+            const rc = document.createElement('span');
+            rc.className = `note-chip ${rec.status === 'rejected' ? 'rev-rej' : 'rev-ok'}`;
+            rc.textContent = `女朋友：${rec.reviewer_note}`;
+            notes.appendChild(rc);
+          }
+          if (notes.childElementCount) td3.appendChild(notes);
+        }
+
+        // 4. Review / Check-off Column
+        const td4 = document.createElement('td');
+        td4.className = 'td-review-cell';
+        td4.style.textAlign = 'right';
+
+        if (item.isBuffer) {
+          td4.innerHTML = `<span style="font-size:12px;color:var(--muted);">—</span>`;
+        } else {
+          const col = document.createElement('div');
+          col.className = 'review-align';
+          col.style.cssText = 'display:inline-flex;flex-direction:column;align-items:flex-end;gap:7px;';
+
+          if (currentRole === 'reviewer') {
+            const lbl = document.createElement('label');
+            lbl.className = `tick-box ${rec.status === 'approved' ? 'checked' : ''}`;
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.className = 'tick-input';
+            cb.checked = rec.status === 'approved';
+            cb.onchange = async (e) => {
+              const nextSt = e.target.checked ? 'approved' : (media.length ? 'review' : 'pending');
+              await setReviewStatus(item.id, nextSt);
+            };
+            const sp = document.createElement('span');
+            sp.style.cssText = `font-size:13px;font-weight:700;color:${rec.status === 'approved' ? 'var(--success)' : 'var(--text)'};`;
+            sp.textContent = rec.status === 'approved' ? '已打勾通过' : '打勾通过';
+            lbl.append(cb, sp);
+            col.appendChild(lbl);
+
+            const sub = document.createElement('div');
+            sub.style.cssText = 'display:flex;align-items:center;gap:6px;';
+            if (media.length > 0 || rec.status === 'review') {
+              const rj = document.createElement('button');
+              rj.type = 'button';
+              rj.className = 'btn btn-danger-ghost';
+              rj.textContent = '退回重传';
+              rj.onclick = () => openNoteDialog({
+                title: `退回「${item.task}」`,
+                desc: '告诉他哪里需要补拍：',
+                placeholder: '例如：补拍一张出汗照～',
+                defaultVal: rec.reviewer_note || '',
+                onOk: (val) => setReviewStatus(item.id, 'rejected', val || '请补充凭证')
+              });
+              sub.appendChild(rj);
+            }
+            const cm = document.createElement('button');
+            cm.type = 'button';
+            cm.className = 'btn btn-ghost';
+            cm.textContent = rec.reviewer_note ? '改评语' : '写评语';
+            cm.onclick = () => openNoteDialog({
+              title: `评语 · ${item.task}`,
+              desc: '留一句鼓励或小备注：',
+              placeholder: '例如：超自律，奖励一杯奶茶！',
+              defaultVal: rec.reviewer_note || '',
+              onOk: (val) => setReviewStatus(item.id, rec.status, val)
+            });
+            sub.appendChild(cm);
+            col.appendChild(sub);
+          } else {
+            const map = {
+              pending:  { text: '未提交', cls: 'st-pending', sub: '完成后上传照片/视频' },
+              review:   { text: '待审核', cls: 'st-review', sub: '等待女朋友打勾验收' },
+              approved: { text: `已打勾 ✓ ${fmtTime(rec.reviewed_at)}`, cls: 'st-approved', sub: '女朋友已验收通过' },
+              rejected: { text: '已退回重传', cls: 'st-rejected', sub: '请按提示补传照片/视频' }
+            }[rec.status];
+            col.innerHTML = `
+              <span class="status-pill ${map.cls}">${map.text}</span>
+              <span style="font-size:12px;color:var(--muted);">${map.sub}</span>
+            `;
+          }
+          td4.appendChild(col);
+        }
+
+        tr.append(td1, td2, td3, td4);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTable();
+    }
+
+    // ========= Exports (Excel .xlsx / PNG / CSV) =========
+    function dlBlob(blob, name) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function stText(item) {
+      if (item.isBuffer) return '缓冲';
+      const st = getStatus(item.id);
+      return { pending: '未提交', review: '待审核', approved: '✓ 已打勾通过', rejected: '已退回重传' }[st];
+    }
+
+    function exportCSV() {
+      const rows = getVisibleRows();
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        ['日期', '时段', '时间段', '时长', '计划事项', '分类', '凭证数', '完成说明', '女朋友审核状态', '评语'].map(q).join(','),
+        ...rows.map(r => {
+          const rec = checkinsByTask[r.id] || {};
+          const cnt = (mediaByTask[r.id] || []).length;
+          return [currentDate, r.period, r.time, r.duration, r.task, r.category, r.isBuffer ? '—' : `${cnt}份`, rec.uploader_note || '', stText(r), rec.reviewer_note || ''].map(q).join(',');
+        })
+      ];
+      dlBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), `每日打卡审核表_${currentDate}.csv`);
+      toast('已导出 CSV');
+    }
+
+    const CRC_T = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    function makeZip(files) {
+      const enc = new TextEncoder(), lp = [], cp = []; let off = 0;
+      for (const f of files) {
+        const nb = enc.encode(f.name), db = enc.encode(f.content), cr = crc32(db), sz = db.length;
+        const lh = new ArrayBuffer(30 + nb.length), lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(12, 0x598E, true);
+        lv.setUint32(14, cr, true); lv.setUint32(18, sz, true); lv.setUint32(22, sz, true); lv.setUint16(26, nb.length, true);
+        new Uint8Array(lh, 30).set(nb); lp.push(new Uint8Array(lh), db);
+        const ch = new ArrayBuffer(46 + nb.length), cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(14, 0x598E, true);
+        cv.setUint32(16, cr, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true); cv.setUint16(28, nb.length, true); cv.setUint32(42, off, true);
+        new Uint8Array(ch, 46).set(nb); cp.push(new Uint8Array(ch)); off += lh.byteLength + sz;
+      }
+      const cdSize = cp.reduce((s, p) => s + p.byteLength, 0);
+      const eo = new ArrayBuffer(22), ev = new DataView(eo);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdSize, true); ev.setUint32(16, off, true);
+      return new Blob([...lp, ...cp, new Uint8Array(eo)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+    function xCell(ref, val, s) { return `<c r="${ref}" t="inlineStr" s="${s}"><is><t>${esc(val)}</t></is></c>`; }
+    function exportXLSX() {
+      const rows = getVisibleRows();
+      const cols = ['A','B','C','D','E','F','G','H','I'];
+      let sr = `<row r="1" ht="32" customHeight="1">${xCell('A1', `每日高效计划表 · 打卡验收单（${currentDate}）`, 1)}${cols.slice(1).map(c => `<c r="${c}1" s="1"/>`).join('')}</row>`;
+      sr += `<row r="2" ht="24" customHeight="1">${['时段','时间段','时长','计划事项','分类','凭证数','完成说明','审核状态','女朋友评语'].map((h,i)=>xCell(cols[i]+'2',h,2)).join('')}</row>`;
+      rows.forEach((item, idx) => {
+        const r = idx + 3, rec = checkinsByTask[item.id] || {}, cnt = (mediaByTask[item.id] || []).length;
+        const sc = item.isBuffer ? 5 : 3, sl = item.isBuffer ? 6 : 4;
+        sr += `<row r="${r}" ht="24" customHeight="1">${xCell('A'+r,item.period,sc)}${xCell('B'+r,item.time,sc)}${xCell('C'+r,item.duration,sc)}${xCell('D'+r,item.task,sl)}${xCell('E'+r,item.category,sc)}${xCell('F'+r,item.isBuffer?'—':`${cnt}份`,sc)}${xCell('G'+r,rec.uploader_note||item.tip,sl)}${xCell('H'+r,stText(item),sc)}${xCell('I'+r,rec.reviewer_note||'',sl)}</row>`;
+      });
+      const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="10"/><name val="Microsoft YaHei"/></font><font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font><font><b/><sz val="10"/><color rgb="FF1E293B"/><name val="Microsoft YaHei"/></font><font><i/><sz val="9.5"/><color rgb="FF64748B"/><name val="Microsoft YaHei"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/></border><border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf></cellXfs></styleSheet>`;
+      const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="16" customWidth="1"/><col min="3" max="3" width="9" customWidth="1"/><col min="4" max="4" width="20" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="32" customWidth="1"/><col min="8" max="8" width="15" customWidth="1"/><col min="9" max="9" width="22" customWidth="1"/></cols><sheetData>${sr}</sheetData><mergeCells count="1"><mergeCell ref="A1:I1"/></mergeCells></worksheet>`;
+      dlBlob(makeZip([
+        { name: '[Content_Types].xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+        { name: '_rels/.rels', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+        { name: 'xl/workbook.xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="每日打卡审核表" sheetId="1" r:id="rId1"/></sheets></workbook>` },
+        { name: 'xl/_rels/workbook.xml.rels', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+        { name: 'xl/styles.xml', content: styles },
+        { name: 'xl/worksheets/sheet1.xml', content: sheet }
+      ]), `每日打卡审核表_${currentDate}.xlsx`);
+      toast('已导出 Excel 表格');
+    }
+
+    function exportPNG() {
+      const rows = getVisibleRows();
+      const dpr = 2, W = 1040, pad = 36, rowH = 48, topH = 112, thH = 40;
+      const H = pad * 2 + topH + thH + rows.length * rowH + 24;
+      const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr;
+      const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+      const dark = document.documentElement.classList.contains('dark');
+      const bg = dark ? '#0b1120' : '#f6f7fb', card = dark ? '#111827' : '#ffffff', soft = dark ? '#1e293b' : '#f1f5f9', bd = dark ? '#273549' : '#e2e8f0', fg = dark ? '#f8fafc' : '#0f172a', mut = dark ? '#94a3b8' : '#64748b';
+      const font = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = card; ctx.strokeStyle = bd; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 18); ctx.fill(); ctx.stroke();
+
+      const okCnt = SCHEDULE.filter(i => !i.isBuffer && getStatus(i.id) === 'approved').length;
+      ctx.fillStyle = fg; ctx.font = `700 22px ${font}`;
+      ctx.fillText(`每日高效计划表 · 验收单（${currentDate}）`, pad + 26, pad + 44);
+      ctx.fillStyle = mut; ctx.font = `400 13px ${font}`;
+      ctx.fillText(`女朋友已打勾验收：${okCnt} / 11 项  ·  学习 4.0h · 投简历 150 份 · 锻炼 2.0h`, pad + 26, pad + 72);
+
+      const ty = pad + topH;
+      ctx.fillStyle = soft; ctx.fillRect(pad + 1, ty, W - pad * 2 - 2, thH);
+      const x = [pad + 26, pad + 100, pad + 235, pad + 415, pad + 495, pad + 590, pad + 760];
+      ctx.fillStyle = mut; ctx.font = `600 12px ${font}`;
+      ['时段','时间段','计划事项','分类','凭证','审核状态','评语 / 说明'].forEach((h, i) => ctx.fillText(h, x[i], ty + 25));
+
+      rows.forEach((item, idx) => {
+        const y = ty + thH + idx * rowH, my = y + 30;
+        const rec = checkinsByTask[item.id] || {}, cnt = (mediaByTask[item.id] || []).length;
+        ctx.strokeStyle = bd; ctx.beginPath(); ctx.moveTo(pad + 14, y + rowH); ctx.lineTo(W - pad - 14, y + rowH); ctx.stroke();
+        ctx.fillStyle = fg; ctx.font = `600 13px ${font}`; ctx.fillText(item.period, x[0], my);
+        ctx.fillStyle = item.isBuffer ? mut : fg; ctx.font = `500 12.5px monospace`; ctx.fillText(item.time, x[1], my);
+        ctx.font = `${item.isBuffer ? 'italic 400' : '600'} 13px ${font}`; ctx.fillText(item.task, x[2], my);
+        ctx.fillStyle = mut; ctx.font = `500 12px ${font}`; ctx.fillText(item.category, x[3], my);
+        ctx.fillText(item.isBuffer ? '—' : `${cnt} 份`, x[4], my);
+        const st = getStatus(item.id);
+        ctx.fillStyle = st === 'approved' ? '#10b981' : st === 'review' ? '#f59e0b' : st === 'rejected' ? '#ef4444' : mut;
+        ctx.font = `700 12.5px ${font}`; ctx.fillText(stText(item), x[5], my);
+        ctx.fillStyle = mut; ctx.font = `400 12px ${font}`; ctx.fillText((rec.reviewer_note || rec.uploader_note || '').slice(0, 16), x[6], my);
+      });
+
+      c.toBlob(b => { if (b) { dlBlob(b, `每日验收单_${currentDate}.png`); toast('已导出高清图 PNG'); } }, 'image/png');
+    }
+
+    // ========= Bind Events =========
+    document.getElementById('login-tab-uploader').onclick = () => {
+      loginSelectedRole = 'uploader';
+      document.getElementById('login-tab-uploader').className = 'role-tab active-uploader';
+      document.getElementById('login-tab-reviewer').className = 'role-tab';
+    };
+    document.getElementById('login-tab-reviewer').onclick = () => {
+      loginSelectedRole = 'reviewer';
+      document.getElementById('login-tab-reviewer').className = 'role-tab active-reviewer';
+      document.getElementById('login-tab-uploader').className = 'role-tab';
+    };
+    document.getElementById('btn-login-submit').onclick = async () => {
+      const pw = document.getElementById('login-passcode').value.trim();
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      if (!pw) { errEl.textContent = '请输入专属口令'; errEl.classList.remove('hidden'); return; }
+      const btn = document.getElementById('btn-login-submit');
+      btn.disabled = true; btn.textContent = '验证中…';
+      try {
+        const user = await signInAs(loginSelectedRole, pw);
+        await enterApp(user);
+      } catch (_) {
+        errEl.textContent = '口令不正确，请检查是否选对了身份';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = '进入打卡表';
+      }
+    };
+    document.getElementById('login-passcode').onkeydown = (e) => { if (e.key === 'Enter') document.getElementById('btn-login-submit').click(); };
+
+    document.getElementById('btn-logout').onclick = async () => {
+      if (realtimeChannel) sb.removeChannel(realtimeChannel);
+      await sb.auth.signOut();
+      showView('auth');
+      toast('已退出当前身份');
+    };
+
+    document.getElementById('btn-refresh').onclick = async () => {
+      await loadDayData();
+      toast('已同步最新状态');
+    };
+
+    document.getElementById('date-picker').onchange = (e) => {
+      if (e.target.value) { currentDate = e.target.value; loadDayData(); }
+    };
+    document.getElementById('btn-prev-day').onclick = () => {
+      const d = new Date(currentDate + 'T12:00:00'); d.setDate(d.getDate() - 1);
+      currentDate = d.toISOString().slice(0, 10);
+      document.getElementById('date-picker').value = currentDate;
+      loadDayData();
+    };
+    document.getElementById('btn-next-day').onclick = () => {
+      const d = new Date(currentDate + 'T12:00:00'); d.setDate(d.getDate() + 1);
+      currentDate = d.toISOString().slice(0, 10);
+      document.getElementById('date-picker').value = currentDate;
+      loadDayData();
+    };
+
+    document.querySelectorAll('.pill-btn').forEach(b => {
+      b.onclick = () => { currentFilter = b.dataset.filter; renderAll(); };
+    });
+    document.getElementById('toggle-buffer').onchange = (e) => { showBuffer = e.target.checked; renderTable(); };
+
+    document.getElementById('media-input').onchange = async (e) => {
+      if (activeUploadTaskId && e.target.files.length) {
+        await handleUploadFiles(activeUploadTaskId, e.target.files);
+      }
+      activeUploadTaskId = null;
+    };
+
+    document.getElementById('lb-close').onclick = closeLightbox;
+    document.getElementById('lb-prev').onclick = () => { lb.idx--; renderLightbox(); };
+    document.getElementById('lb-next').onclick = () => { lb.idx++; renderLightbox(); };
+    document.getElementById('lightbox').onclick = (e) => { if (e.target === e.currentTarget) closeLightbox(); };
+    document.getElementById('note-modal').onclick = (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); };
+
+    document.getElementById('btn-xlsx').onclick = exportXLSX;
+    document.getElementById('btn-png').onclick = exportPNG;
+    document.getElementById('btn-csv').onclick = exportCSV;
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && currentRole) loadDayData(true);
+    });
+
+    // ========= Boot =========
+    (async () => {
+      initTheme();
+      const hashAuth = parseHashAuth();
+      if (hashAuth) {
+        try {
+          document.getElementById('loading-sub').textContent = `正在以「${hashAuth.role === 'reviewer' ? '审核员 · 女朋友' : '上传者 · 我'}」身份进入…`;
+          const user = await signInAs(hashAuth.role, hashAuth.key);
+          history.replaceState(null, '', location.pathname + location.search);
+          await enterApp(user);
+          return;
+        } catch (_) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      }
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        await enterApp(session.user);
+      } else {
+        showView('auth');
+      }
+    })();
+  </script>
+</body>
+</html>
